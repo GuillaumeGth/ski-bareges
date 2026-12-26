@@ -124,6 +124,17 @@ iframe{display:block;width:100%;border:0;background:var(--givre)}
 .tarifs td{font:800 28px/1 SofiaXC,sans-serif}
 .tarifs tbody tr{border-top:1px solid var(--trait)}
 
+.forfaits{border-top:3px solid var(--encre);padding-top:20px}
+.deux{display:grid;gap:32px 48px}
+.forfaits h4{margin:0 0 8px;font-size:18px}
+.forfaits ul{margin:0;padding:0;list-style:none}
+.forfaits li{padding:8px 0;border-bottom:1px solid var(--trait)}
+.forfaits .total{font-size:84px}
+.forfaits .tarifs{margin-top:10px}
+.forfaits .tarifs thead th:first-child{text-align:left;padding-left:0}
+.forfaits .bouton{display:inline-block;text-decoration:none}
+@media(min-width:860px){.deux{grid-template-columns:repeat(3,1fr)}}
+
 /* Appart */
 .photos{display:grid;grid-auto-flow:column;grid-auto-columns:82%;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory}
 .photos a{scroll-snap-align:start}
@@ -216,9 +227,22 @@ iframe{display:block;width:100%;border:0;background:var(--givre)}
   <div class="tete"><h2>Sur place</h2><a href="https://www.google.com/maps/dir/?api=1&destination=39+Route+de+Labatsus+65120+Bar%C3%A8ges" target="_blank" rel="noopener"><b>Itinéraire vers l'appart</b></a></div>
   <div class="plan"><div id="map"></div><div><ul class="lieux" id="lieux"></ul><p class="note" id="etatcarte" style="margin-top:10px">Placement des lieux en cours.</p></div></div>
   <div class="navette bloc"><div><h3>Navette gratuite vers les pistes</h3><p class="chiffre prix">8h30 à 17h30</p><p>Du village au parking de Tournaboup (3 km), au pied des pistes. Gratuit.</p></div><div><p><a class="bouton" target="_blank" rel="noopener" href="https://zenbus.net/bareges">Voir les navettes en direct</a> <a target="_blank" rel="noopener" href="https://www.mairie-bareges.fr/images/sejourner-bareges/navettes-communale/2026-Plan-village-bareges-WEB.pdf">Plan des arrêts (PDF)</a></p><p style="margin-top:14px">Un passage toutes les 30 à 45 min environ. Arrêts : Cinéma, Office de tourisme, CMA, Tratet, Tournaboup, puis retour par Bois de Marie. Horaires de l'hiver 2025-26, à confirmer pour 2027 à l'office de tourisme, <a href="tel:+33562921600">05 62 92 16 00</a>.</p><p class="sources">Sources : <a target="_blank" rel="noopener" href="https://www.mairie-bareges.fr/sejourner-a-bareges/navettes-communales">mairie de Barèges</a>, <a target="_blank" rel="noopener" href="https://www.valleesdegavarnie.com/infos-pratiques/acces-transports/">Vallées de Gavarnie</a></p></div></div>
+  <div class="forfaits bloc"><h3>Forfaits</h3><div class="deux">
+   <div><p><span class="chiffre total">831 €</span></p><p><b>Forfait 6 jours Tribu, du 14 au 19 février, pour 2&nbsp;adultes et 2&nbsp;enfants.</b></p>
+    <table class="tarifs"><tbody><tr><th scope="row">2 adultes</th><td>2 × 267 €</td></tr><tr><th scope="row">Enfant de 5 à 17 ans</th><td>267 €</td></tr><tr><th scope="row">Enfant de moins de 5 ans</th><td>30 €</td></tr></tbody></table>
+    <p><a class="bouton" target="_blank" rel="noopener" href="https://skipass.n-py.com/fr/forfait-ski/6-jours-grand-tourmalet/?s=2027-02-14">Acheter les forfaits</a></p></div>
+   <div><h4>Avant de payer</h4><ul>
+     <li>Acheter en ligne, tout dans la même commande&nbsp;: 2 adultes, 1 jeune, 1 baby.</li>
+     <li>Vérifier les dates, la mention «&nbsp;Offre Tribu Hiver&nbsp;» et le total de 831 €.</li>
+     <li>Demander à l'ESI (<a href="tel:+33672718969">06 72 71 89 69</a>) si le forfait baby suffit pour le cours : il ne couvre que le secteur débutant.</li>
+     <li>Assurance annulation offerte. Assurance ski en option, 4 € par jour et par personne.</li>
+     <li>Retrait en station avec le QR code reçu par mail.</li></ul></div>
+   <div><h4>Si vous skiez moins de 6 jours</h4>
+    <table class="tarifs"><thead><tr><th scope="col">À 4</th><th scope="col">Classique</th><th scope="col">No Souci</th></tr></thead><tbody><tr><th scope="row">3 jours</th><td>495 €</td><td>536 €</td></tr><tr><th scope="row">4 jours</th><td>660 €</td><td>668 €</td></tr><tr><th scope="row">5 jours</th><td>825 €</td><td>801 €</td></tr><tr><th scope="row">6 jours</th><td>831 €</td><td>933 €</td></tr></tbody></table>
+    <p class="note">No Souci : cartes comprises, si les 3 grands skient les mêmes jours. Prix relevés le 26 décembre 2026.</p></div></div>
+   <p class="sources">Sources : <a target="_blank" rel="noopener" href="https://skipass.n-py.com/fr/forfait-ski/6-jours-grand-tourmalet/?s=2027-02-14">boutique N&#39;PY</a>, <a target="_blank" rel="noopener" href="https://www.n-py.com/fr/grand-tourmalet/forfaits-ski/offre-famille">offres famille</a>, <a target="_blank" rel="noopener" href="https://www.n-py.com/fr/grand-tourmalet/forfaits-ski">grille des tarifs</a>, <a target="_blank" rel="noopener" href="https://www.n-py.com/fr/grand-tourmalet/forfaits-ski/forfait-baby">forfait baby</a>, <a target="_blank" rel="noopener" href="https://www.nosouci.com/">No Souci</a></p></div>
   <div class="colonnes bloc">
    <div><h3>Cours de ski</h3><p>ESI Grand Tourmalet, rendez-vous au parking de Tournaboup. L'ESF part du même endroit.</p><p><a href="tel:+33672718969"><b>06 72 71 89 69</b></a><br><a href="mailto:contact@ecoloski.fr">contact@ecoloski.fr</a></p><p class="note">Bureau de Tournaboup de 9h à 15h. Bureau du village, face à l'office de tourisme, de 17h à 19h (20h en vacances scolaires). À confirmer pour 2027. Forfait non compris dans les cours.</p><p class="sources">Sources : <a target="_blank" rel="noopener" href="https://www.n-py.com/en/grand-tourmalet/ski-lessons/ecole-de-ski-internationale-ecoloski-bareges">ESI</a>, <a target="_blank" rel="noopener" href="https://www.visit-occitanie.com/en/fiche/activite/esi-ecoloski-bareges-bareges_TFOASCMIP065V5008P0">horaires ESI</a>, <a target="_blank" rel="noopener" href="https://n-py.com/en/grand-tourmalet/ski-lessons/esf-bareges">ESF</a></p></div>
-   <div><h3>Forfaits</h3><table class="tarifs"><thead><tr><th scope="col"></th><th scope="col">1 jour</th><th scope="col">6 jours</th></tr></thead><tbody><tr><th scope="row">Enfant, moins de 5 ans</th><td>5 €</td><td>30 €</td></tr><tr><th scope="row">Enfant, 5 à 17 ans</th><td>50 €</td><td>267 €</td></tr><tr><th scope="row">Adulte</th><td>55 €</td><td>294 €</td></tr></tbody></table><p class="note">Forfait obligatoire aussi pour les cours. Avant 5 ans, il vaut pour les zones débutants. Prix publics 2026-27, hors assurance. Pour 6 jours, l'office de tourisme affiche plutôt 330 € par adulte et 300 € de 5 à 17 ans : à vérifier avant d'acheter.</p><p class="sources">Sources : <a target="_blank" rel="noopener" href="https://n-py.com/fr/grand-tourmalet/forfaits-ski">tarifs N'PY</a>, <a target="_blank" rel="noopener" href="https://ski-alpin.fr/stations/la-mongie-grand-tourmalet/forfaits">grille relevée par ski-alpin.fr</a>, <a target="_blank" rel="noopener" href="https://guide-ski.fr/stations-de-ski-france/grand-tourmalet-hiver/">moins de 5 ans</a>, <a target="_blank" rel="noopener" href="https://www.tourisme-hautes-pyrenees.com/offres/station-de-ski-grand-tourmalet-bareges-la-mongie-bareges-bareges-fr-6131450/">Hautes-Pyrénées</a></p></div>
    <div><h3>Location de skis</h3><p>Réserve en ligne avant les vacances de février.</p><p class="note">Airbnb affiche 10 % de remise sur la location dans la page du voyage.</p></div>
   </div>
  </div>
