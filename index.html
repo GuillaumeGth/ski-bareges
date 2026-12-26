@@ -111,6 +111,8 @@ iframe{display:block;width:100%;border:0;background:var(--givre)}
 .colonnes p+p{margin-top:8px}
 .prix{font-size:44px}
 
+.sources{font-size:13px;color:var(--doux);margin-top:10px}
+.navette .sources{color:var(--encre)}
 .navette{background:var(--jalon);padding:24px 20px;display:grid;gap:18px 48px}
 .navette h3{margin-bottom:8px}
 .navette .bouton{display:inline-block;text-decoration:none;margin:0 14px 10px 0}
@@ -197,15 +199,15 @@ iframe{display:block;width:100%;border:0;background:var(--givre)}
 
 <section class="vue" id="v-neige">
  <div class="ciel"><div class="large haut"><h2>Neige en direct</h2></div><div class="coupe" data-coupe></div></div>
- <div class="legende"><div class="large">Coupe schématique d'ouest en est, épaisseur de neige exagérée. Estimations Open-Meteo, pas un relevé de la station.</div></div>
+ <div class="legende"><div class="large">Coupe schématique d'ouest en est, épaisseur de neige exagérée. Estimations <a target="_blank" rel="noopener" href="https://open-meteo.com/">Open-Meteo</a>, pas un relevé de la station.</div></div>
  <div class="large">
   <h3 id="posteNom" style="font-size:44px"></h3>
   <div class="releve" id="releve" aria-live="polite"></div>
   <iframe id="cam" title="Webcam" allowfullscreen></iframe>
-  <p class="note"><span id="camNote"></span> <a id="camLien" target="_blank" rel="noopener">Plein écran</a>, <a target="_blank" rel="noopener" href="https://n-py.com/en/grand-tourmalet/webcams">toutes les webcams</a></p>
+  <p class="note"><span id="camNote"></span> <a id="camLien" target="_blank" rel="noopener">Plein écran</a>, <a target="_blank" rel="noopener" href="https://n-py.com/en/grand-tourmalet/webcams">toutes les webcams</a></p><p class="sources">Source : <a target="_blank" rel="noopener" href="https://www.skaping.com/grandtourmalet/baregestournaboup">images Skaping</a></p>
   <div class="bloc"><h3>Bulletin des stations</h3>
    <p class="note" style="margin-bottom:12px">Pistes et remontées ouvertes dans les Pyrénées. Barèges fait partie de « Grand Tourmalet ». <a target="_blank" rel="noopener" href="https://www.skiinfo.fr/pyrenees/la-mongie-bareges/bulletin-neige">Bulletin détaillé</a></p>
-   <iframe id="bulletin" title="Bulletin neige Skiinfo" height="460"></iframe></div>
+   <iframe id="bulletin" title="Bulletin neige Skiinfo" height="460"></iframe><p class="sources">Source : <a target="_blank" rel="noopener" href="https://www.skiinfo.fr/pyrenees/la-mongie-bareges/bulletin-neige">Skiinfo</a></p></div>
  </div>
 </section>
 
@@ -213,10 +215,10 @@ iframe{display:block;width:100%;border:0;background:var(--givre)}
  <div class="large">
   <div class="tete"><h2>Sur place</h2><a href="https://www.google.com/maps/dir/?api=1&destination=39+Route+de+Labatsus+65120+Bar%C3%A8ges" target="_blank" rel="noopener"><b>Itinéraire vers l'appart</b></a></div>
   <div class="plan"><div id="map"></div><div><ul class="lieux" id="lieux"></ul><p class="note" id="etatcarte" style="margin-top:10px">Placement des lieux en cours.</p></div></div>
-  <div class="navette bloc"><div><h3>Navette gratuite vers les pistes</h3><p class="chiffre prix">8h30 à 17h30</p><p>Du village au parking de Tournaboup (3 km), au pied des pistes. Gratuit.</p></div><div><p><a class="bouton" target="_blank" rel="noopener" href="https://zenbus.net/bareges">Voir les navettes en direct</a> <a target="_blank" rel="noopener" href="https://www.mairie-bareges.fr/images/sejourner-bareges/navettes-communale/2026-Plan-village-bareges-WEB.pdf">Plan des arrêts (PDF)</a></p><p style="margin-top:14px">Un passage toutes les 30 à 45 min environ. Arrêts : Cinéma, Office de tourisme, CMA, Tratet, Tournaboup, puis retour par Bois de Marie. Horaires de l'hiver 2025-26, à confirmer pour 2027 à l'office de tourisme, <a href="tel:+33562921600">05 62 92 16 00</a>.</p></div></div>
+  <div class="navette bloc"><div><h3>Navette gratuite vers les pistes</h3><p class="chiffre prix">8h30 à 17h30</p><p>Du village au parking de Tournaboup (3 km), au pied des pistes. Gratuit.</p></div><div><p><a class="bouton" target="_blank" rel="noopener" href="https://zenbus.net/bareges">Voir les navettes en direct</a> <a target="_blank" rel="noopener" href="https://www.mairie-bareges.fr/images/sejourner-bareges/navettes-communale/2026-Plan-village-bareges-WEB.pdf">Plan des arrêts (PDF)</a></p><p style="margin-top:14px">Un passage toutes les 30 à 45 min environ. Arrêts : Cinéma, Office de tourisme, CMA, Tratet, Tournaboup, puis retour par Bois de Marie. Horaires de l'hiver 2025-26, à confirmer pour 2027 à l'office de tourisme, <a href="tel:+33562921600">05 62 92 16 00</a>.</p><p class="sources">Sources : <a target="_blank" rel="noopener" href="https://www.mairie-bareges.fr/sejourner-a-bareges/navettes-communales">mairie de Barèges</a>, <a target="_blank" rel="noopener" href="https://www.valleesdegavarnie.com/infos-pratiques/acces-transports/">Vallées de Gavarnie</a></p></div></div>
   <div class="colonnes bloc">
-   <div><h3>Cours de ski</h3><p>ESI Grand Tourmalet, rendez-vous au parking de Tournaboup.</p><p><a href="tel:+33672718969"><b>06 72 71 89 69</b></a><br><a href="mailto:contact@ecoloski.fr">contact@ecoloski.fr</a></p><p class="note">Bureau de Tournaboup de 9h à 15h. Bureau du village, face à l'office de tourisme, de 17h à 19h (20h en vacances scolaires). À confirmer pour 2027. Forfait non compris dans les cours.</p></div>
-   <div><h3>Forfaits</h3><table class="tarifs"><thead><tr><th scope="col"></th><th scope="col">1 jour</th><th scope="col">6 jours</th></tr></thead><tbody><tr><th scope="row">Enfant, moins de 5 ans</th><td>5 €</td><td>30 €</td></tr><tr><th scope="row">Enfant, 5 à 17 ans</th><td>50 €</td><td>267 €</td></tr><tr><th scope="row">Adulte</th><td>55 €</td><td>294 €</td></tr></tbody></table><p class="note">Forfait obligatoire aussi pour les cours. Avant 5 ans, il vaut pour les zones débutants. Prix publics 2026-27, hors assurance. Pour 6 jours, l'office de tourisme affiche plutôt 330 € par adulte et 300 € de 5 à 17 ans : à vérifier avant d'acheter. <a target="_blank" rel="noopener" href="https://n-py.com/fr/grand-tourmalet/forfaits-ski">Tarifs N'PY</a></p></div>
+   <div><h3>Cours de ski</h3><p>ESI Grand Tourmalet, rendez-vous au parking de Tournaboup. L'ESF part du même endroit.</p><p><a href="tel:+33672718969"><b>06 72 71 89 69</b></a><br><a href="mailto:contact@ecoloski.fr">contact@ecoloski.fr</a></p><p class="note">Bureau de Tournaboup de 9h à 15h. Bureau du village, face à l'office de tourisme, de 17h à 19h (20h en vacances scolaires). À confirmer pour 2027. Forfait non compris dans les cours.</p><p class="sources">Sources : <a target="_blank" rel="noopener" href="https://www.n-py.com/en/grand-tourmalet/ski-lessons/ecole-de-ski-internationale-ecoloski-bareges">ESI</a>, <a target="_blank" rel="noopener" href="https://www.visit-occitanie.com/en/fiche/activite/esi-ecoloski-bareges-bareges_TFOASCMIP065V5008P0">horaires ESI</a>, <a target="_blank" rel="noopener" href="https://n-py.com/en/grand-tourmalet/ski-lessons/esf-bareges">ESF</a></p></div>
+   <div><h3>Forfaits</h3><table class="tarifs"><thead><tr><th scope="col"></th><th scope="col">1 jour</th><th scope="col">6 jours</th></tr></thead><tbody><tr><th scope="row">Enfant, moins de 5 ans</th><td>5 €</td><td>30 €</td></tr><tr><th scope="row">Enfant, 5 à 17 ans</th><td>50 €</td><td>267 €</td></tr><tr><th scope="row">Adulte</th><td>55 €</td><td>294 €</td></tr></tbody></table><p class="note">Forfait obligatoire aussi pour les cours. Avant 5 ans, il vaut pour les zones débutants. Prix publics 2026-27, hors assurance. Pour 6 jours, l'office de tourisme affiche plutôt 330 € par adulte et 300 € de 5 à 17 ans : à vérifier avant d'acheter.</p><p class="sources">Sources : <a target="_blank" rel="noopener" href="https://n-py.com/fr/grand-tourmalet/forfaits-ski">tarifs N'PY</a>, <a target="_blank" rel="noopener" href="https://ski-alpin.fr/stations/la-mongie-grand-tourmalet/forfaits">grille relevée par ski-alpin.fr</a>, <a target="_blank" rel="noopener" href="https://guide-ski.fr/stations-de-ski-france/grand-tourmalet-hiver/">moins de 5 ans</a>, <a target="_blank" rel="noopener" href="https://www.tourisme-hautes-pyrenees.com/offres/station-de-ski-grand-tourmalet-bareges-la-mongie-bareges-bareges-fr-6131450/">Hautes-Pyrénées</a></p></div>
    <div><h3>Location de skis</h3><p>Réserve en ligne avant les vacances de février.</p><p class="note">Airbnb affiche 10 % de remise sur la location dans la page du voyage.</p></div>
   </div>
  </div>
@@ -240,7 +242,7 @@ iframe{display:block;width:100%;border:0;background:var(--givre)}
    <div><h3>Utiliser</h3><ul><li>Four, micro-ondes, plaques, frigo</li><li>Appareil à raclette</li><li>Cafetière Dolce Gusto, bouilloire, grille-pain</li><li>TV, sèche-cheveux</li><li>Casier à skis 408A, niveau -1</li><li>Parking devant la résidence</li></ul></div>
    <div><h3>Respecter</h3><ul><li>Non fumeur, même à la fenêtre</li><li>Pas d'animaux, pas de fête</li><li>Pas de recharge de voiture sur les prises</li><li>Chauffage baissé en sortant</li><li>Casse à signaler dès que possible</li></ul></div>
   </div>
-  <div class="bloc"><h3>Réservation</h3><p>1 078,92 € via Airbnb, pour 3 adultes et 2 enfants. Le code de confirmation est dans l'application Airbnb.</p><p>Agence Cocoonr : <a href="mailto:bookings@cocoonr.fr">bookings@cocoonr.fr</a></p></div>
+  <div class="bloc"><h3>Réservation</h3><p>1 078,92 € via Airbnb, pour 3 adultes et 2 enfants. Le code de confirmation est dans l'application Airbnb.</p><p>Agence Cocoonr : <a href="mailto:bookings@cocoonr.fr">bookings@cocoonr.fr</a></p><p class="sources">Source : <a target="_blank" rel="noopener" href="https://www.airbnb.fr/rooms/1832564349804914927">annonce Airbnb de l'appartement</a></p></div>
  </div>
 </section>
 
