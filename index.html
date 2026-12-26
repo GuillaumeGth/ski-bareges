@@ -3,219 +3,366 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barèges · 13–20 février 2027</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#143a6b">
+<title>Barèges, 13 au 20 février 2027</title>
+<link rel="stylesheet" href="leaflet.css">
 <style>
-:root{--nuit:#13263f;--glace:#eef4f9;--trait:#d5e1ec;--piste:#d63d2e;--bleu:#1f6fb2;--gris:#5b6b7f}
+@font-face{font-family:Sofia;src:url(sofia.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+@font-face{font-family:SofiaXC;src:url(sofia-xc.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+:root{--encre:#143a6b;--fond-roche:#0f2f59;--ciel:#a9d3ee;--neige:#fff;--givre:#edf5fb;--jalon:#ffcb2e;--rouge:#c9302a;--trait:#bfd4e6;--doux:#48658a;--nav:64px}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:56px}
-body{margin:0;background:var(--glace);color:var(--nuit);font:16px/1.5 system-ui,sans-serif}
-header{background:var(--nuit) linear-gradient(rgba(10,25,48,.25),rgba(10,25,48,.75)),var(--nuit);background-image:linear-gradient(rgba(10,25,48,.2),rgba(10,25,48,.75)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Lamongie1.jpg?width=1920");background-position:center;background-size:cover;color:#fff;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:32px 20px 24px;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.7)}
-header h1{margin:0;font-size:clamp(28px,7vw,44px);letter-spacing:-.02em}
-header p{margin:4px 0;color:#fff}
-#compte{display:inline-block;margin-top:12px;border:1px solid #5d7ca3;border-radius:99px;padding:4px 16px}
-nav{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--trait);display:flex;gap:4px;overflow-x:auto;padding:8px}
-nav a{white-space:nowrap;padding:6px 12px;border-radius:99px;color:var(--nuit);text-decoration:none;font-size:14px}
-nav a:hover{background:var(--glace)}
-main{max-width:880px;margin:auto;padding:0 14px 40px}
-h2{margin:32px 0 10px;font-size:22px}
-h3{margin:0 0 6px;font-size:16px}
-#photos{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin-bottom:12px}
-#photos a{flex:0 0 min(80%,320px);scroll-snap-align:start}
-#photos img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;display:block}
-.grille{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.carte{background:#fff;border:1px solid var(--trait);border-radius:14px;padding:16px;overflow-wrap:anywhere}
-.carte p{margin:4px 0}
-.alerte{border-left:5px solid var(--piste)}
-.gros{font-size:26px;font-weight:700}
-.petit{color:var(--gris);font-size:13px}
-a{color:var(--bleu)}
-ul{margin:6px 0;padding-left:20px}
-iframe{width:100%;border:1px solid var(--trait);border-radius:12px;background:#fff;display:block}
-.onglets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-button{font:inherit;font-size:14px;border:1px solid var(--trait);background:#fff;color:var(--nuit);border-radius:99px;padding:6px 12px;cursor:pointer}
-button[aria-pressed=true]{background:var(--nuit);color:#fff}
-#map{height:420px;border-radius:12px;border:1px solid var(--trait);z-index:0}
-.lieu{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--trait)}
-.lieu:last-child{border:0}
-.pastille{width:12px;height:12px;border-radius:50%;flex:none;margin-top:6px}
-label{display:block;padding:3px 0}
-input[type=text],textarea{width:100%;font:inherit;color:inherit;border:1px solid var(--trait);border-radius:8px;padding:6px 10px;margin-top:4px;background:#fff}
-input[type=checkbox]{margin-right:8px}
+body{margin:0;background:var(--neige);color:var(--encre);font:400 17px/1.5 Sofia,system-ui,sans-serif;padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom))}
+h1,h2,h3,.chiffre{font-family:SofiaXC,Impact,sans-serif;font-weight:800;line-height:.95;margin:0;text-wrap:balance}
+h2{font-size:clamp(40px,6vw,60px)}
+h3{font-size:28px}
+p{margin:0}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--jalon);outline-offset:2px;box-shadow:0 0 0 2px var(--encre)}
+button{font:inherit;color:inherit;cursor:pointer}
+.note{color:var(--doux);font-size:15px;max-width:68ch}
+.large{max-width:1160px;margin-inline:auto;padding-inline:20px}
+.vue{display:none}
+.vue.active{display:block}
+.vue>.large{padding-block:40px 56px}
+.tete{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:end;justify-content:space-between;margin-bottom:24px}
+
+/* Navigation : en bas sous le pouce, en haut sur grand écran */
+nav{position:fixed;inset:auto 0 0;z-index:1200;background:var(--encre);color:#fff;padding-bottom:env(safe-area-inset-bottom)}
+nav div{display:flex;max-width:1160px;margin:auto}
+nav a{flex:1;height:var(--nav);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;font-size:13px;font-weight:600;color:#cfe2f3}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+nav a[aria-current]{color:var(--encre);background:var(--jalon)}
+
+/* Ouverture */
+.hero{position:relative;background:var(--ciel) url("https://commons.wikimedia.org/wiki/Special:FilePath/Lamongie1.jpg?width=1920") center 35%/cover;padding-top:clamp(200px,36vh,380px)}
+.hero .titre{position:absolute;inset:0 0 auto;padding-top:24px}
+.hero h1{display:inline-block;background:var(--encre);color:#fff;font-size:clamp(52px,11vw,112px);font-weight:900;padding:.08em .16em .1em;line-height:.82}
+.hero .dates{display:table;background:var(--jalon);font-weight:700;padding:6px 14px}
+
+/* Coupe de la montagne */
+.coupe{position:relative;height:300px;color:#fff}
+.coupe svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poste{position:absolute;width:23%;transform:translateX(-50%);background:none;border:0;padding:0 0 6px;text-align:center;line-height:1.15;font-size:15px}
+.poste i{display:block;width:20px;height:20px;border-radius:50%;margin:-10px auto 6px;background:var(--encre);border:4px solid #fff}
+.poste b{display:block;font:800 40px/.9 SofiaXC,sans-serif}
+.poste[aria-pressed=true] i,.poste:hover i{background:var(--jalon)}
+.poste[aria-pressed=true] .nom{background:var(--jalon);color:var(--encre);padding:1px 6px}
+.poste .nom{font-weight:700}
+.poste .cm{display:block;color:#d5e6f5}
+.legende{background:var(--fond-roche);color:#d5e6f5;font-size:14px}
+.legende .large{padding-block:10px}
+
+.credit{display:block;font-size:11px;color:#9db8d3}
+
+/* Échéances */
+.dates-cles{list-style:none;margin:0;padding:0;border-top:3px solid var(--encre)}
+.dates-cles li{display:grid;grid-template-columns:92px 1fr;gap:4px 20px;padding:16px 0;border-bottom:1px solid var(--trait);align-items:baseline}
+.dates-cles .chiffre{font-size:34px}
+.dates-cles .reste{grid-column:2;color:var(--doux);font-size:15px}
+.dates-cles .action{background:var(--jalon);padding-inline:16px;margin-inline:-16px;border:0}
+.dates-cles .action .reste{color:var(--encre)}
+.dates-cles .passe{opacity:.55}
+.dates-cles strong{font-weight:700}
+.dates-cles a{white-space:nowrap}
+.jour .temps:empty{display:none}
+
+/* Semaine */
+.semaine{display:grid;border-top:3px solid var(--encre)}
+.jour{display:grid;grid-template-columns:92px 1fr;gap:4px 20px;padding:16px 0;border-bottom:1px solid var(--trait)}
+.jour .chiffre{font-size:58px}
+.jour .chiffre small{display:block;font:600 15px/1.3 Sofia,sans-serif}
+.jour.auj .chiffre{background:var(--jalon);align-self:start;padding:4px 8px}
+.jour .evt{font-weight:700;font-size:15px;background:var(--givre);padding:4px 8px;margin-bottom:8px}
+.jour .temps{font-size:14px;color:var(--doux);margin-bottom:6px}
+label.repas{display:block;font-size:14px;font-weight:600;color:var(--doux);margin-bottom:8px}
+input[type=text],textarea{display:block;width:100%;font:400 17px/1.35 Sofia,sans-serif;color:var(--encre);background:var(--givre);border:0;border-bottom:2px solid var(--trait);border-radius:0;padding:9px 10px;resize:vertical}
+input[type=text]:focus,textarea:focus{border-color:var(--encre)}
+::placeholder{color:#5f7a9b}
+.bouton{background:var(--encre);color:#fff;border:0;padding:11px 18px;font-weight:700}
+.bouton:hover{background:var(--fond-roche)}
+
+/* Neige */
+.ciel{background:var(--ciel)}
+.ciel .large.haut{padding-block:36px 0}
+.releve{display:flex;flex-wrap:wrap;gap:16px 44px;margin:20px 0 24px}
+.releve div{font-size:15px;color:var(--doux)}
+.releve .chiffre{display:block;font-size:52px;color:var(--encre)}
+iframe{display:block;width:100%;border:0;background:var(--givre)}
+#cam{height:min(62vh,560px);margin-bottom:10px}
+.bloc{margin-top:56px}
+.bloc>h3{margin-bottom:14px;font-size:36px}
+
+/* Sur place */
+.plan{display:grid;gap:0}
+#map{height:46vh;min-height:320px;background:var(--givre);z-index:0}
+.lieux{list-style:none;margin:0;padding:0}
+.lieux li{display:grid;grid-template-columns:1fr auto;gap:0 16px;border-bottom:1px solid var(--trait);align-items:center}
+.lieux button{background:none;border:0;text-align:left;padding:12px 0 12px 32px;position:relative}
+.lieux button::before{content:"";position:absolute;left:4px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.lieux button:hover strong{text-decoration:underline}
+.lieux span{display:block;font-size:15px;color:var(--doux)}
+.lieux a{padding:10px 0;font-size:15px;font-weight:600}
+.colonnes{display:grid;gap:36px 48px}
+.colonnes h3{margin-bottom:10px}
+.colonnes ul{margin:0;padding:0;list-style:none}
+.colonnes li{padding:7px 0;border-bottom:1px solid var(--trait)}
+.colonnes p+p{margin-top:8px}
+.prix{font-size:44px}
+
+.navette{background:var(--jalon);padding:24px 20px;display:grid;gap:18px 48px}
+.navette h3{margin-bottom:8px}
+.navette .bouton{display:inline-block;text-decoration:none;margin:0 14px 10px 0}
+
+/* Appart */
+.photos{display:grid;grid-auto-flow:column;grid-auto-columns:82%;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory}
+.photos a{scroll-snap-align:start}
+.photos img{display:block;width:100%;height:100%;aspect-ratio:3/2;object-fit:cover;background:var(--givre)}
+.manque{background:var(--jalon);padding:24px 20px;margin-block:36px}
+.manque ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:10px 40px}
+.manque strong{display:block;font-size:19px}
+
+/* Listes */
+.jauge{height:14px;background:var(--givre);margin:8px 0 32px}
+.jauge i{display:block;height:100%;width:0;background:var(--encre);transition:width .25s}
+.coche{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--trait);cursor:pointer}
+.coche input{appearance:none;flex:none;width:24px;height:24px;margin:0;border:2px solid var(--encre);background:#fff;display:grid;place-items:center}
+.coche input:checked{background:var(--encre)}
+.coche input:checked::after{content:"";width:6px;height:12px;border:solid var(--jalon);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.coche:has(:checked){color:var(--doux);text-decoration:line-through}
+
+@media(min-width:860px){
+ body{padding:56px 0 0;--nav:56px}
+ nav{inset:0 0 auto}
+ nav a{flex-direction:row;gap:9px;font-size:16px}
+ .hero .titre{padding-top:36px}
+ .coupe{height:340px}
+ .poste{font-size:17px}.poste b{font-size:58px}
+ .accueil{display:grid;grid-template-columns:1fr}
+ .dates-cles{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px}
+ .dates-cles li{grid-template-columns:1fr;border:0;align-content:start;padding:18px 0}
+ .dates-cles .reste{grid-column:1}
+ .dates-cles .action{padding-inline:18px;margin:0}
+ .dates-cles .chiffre{font-size:46px}
+ .semaine{grid-template-columns:repeat(8,1fr)}
+ .jour{display:block;border-bottom:0;border-right:1px solid var(--trait);padding:14px 10px}
+ .jour:last-child{border-right:0}
+ .jour .chiffre{font-size:72px;margin-bottom:12px}
+ .jour textarea{min-height:92px}
+ .semaine .jour{display:flex;flex-direction:column}.jour>div:last-child{flex:1;display:flex;flex-direction:column}.jour .repas:first-of-type{margin-top:auto}.jour:first-child .repas{margin-top:0}
+ .plan{grid-template-columns:1.6fr 1fr;gap:32px}
+ #map{height:560px}
+ .colonnes{grid-template-columns:repeat(3,1fr)}
+ .photos{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible}
+ .photos a:first-child{grid-area:span 2/span 2}
+ .manque ul{grid-template-columns:repeat(3,1fr)}
+ .manque{padding:28px 32px}
+ .navette{grid-template-columns:1fr 1.3fr;padding:28px 32px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <h1>Barèges, au ski</h1>
-  <p>Du samedi 13 au samedi 20 février 2027</p>
-  <p>Résidence L'Hélios, appartement 408A · 3 adultes et 2 enfants</p>
-  <div id="compte"></div>
-</header>
-<nav>
-  <a href="#arrivee">Arrivée</a><a href="#logement">Logement</a><a href="#neige">Neige & webcams</a><a href="#carte">Carte</a><a href="#ski">Ski</a><a href="#repas">Repas</a><a href="#valise">Valise</a><a href="#infos">Réservation</a>
-</nav>
+<nav aria-label="Rubriques"><div>
+ <a href="#semaine"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/></svg>Semaine</a>
+ <a href="#neige"><svg viewBox="0 0 24 24"><path d="M2 20 9 7l4 7 2-3 7 9zM7 11l2 2 2-2"/></svg>Neige</a>
+ <a href="#surplace"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.200"/></svg>Sur place</a>
+ <a href="#appart"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M6 9v11h12V9M10 20v-6h4v6"/></svg>Appart</a>
+ <a href="#listes"><svg viewBox="0 0 24 24"><path d="m3 6 2 2 3-4M3 16l2 2 3-4M12 6h9M12 16h9"/></svg>Listes</a>
+</div></nav>
+
 <main>
-
-<section id="arrivee">
-<h2>Arrivée et départ</h2>
-<div class="grille">
-  <div class="carte"><h3>Arrivée : samedi 13</h3><p class="gros">16h – 20h</p><p>Arrivée autonome (boîte à clés). Les codes s'affichent le jour même.</p></div>
-  <div class="carte"><h3>Départ : samedi 20</h3><p class="gros">avant 11h</p><p>Ménage de fin de séjour inclus. Laisser propre et nettoyer l'électroménager utilisé.</p></div>
-  <div class="carte alerte"><h3>À faire avant le jeudi 11 février, 16h</h3><p>Appeler Atipic Conciergerie (au moins 48 h avant) pour fixer l'heure de remise des clés.</p><p><a href="tel:+33674283655">06 74 28 36 55</a></p><p class="petit">Hors horaires : selon disponibilité, supplément possible.</p></div>
-</div>
-<div class="carte" style="margin-top:12px"><h3>Adresse</h3><p>Résidence Hélios, 39 Route de Labatsus, 65120 Barèges</p><p><a target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=39+Route+de+Labatsus+65120+Bar%C3%A8ges">Itinéraire Google Maps</a></p><p class="petit">Gare de Tarbes à environ 59 km, aéroport Tarbes-Lourdes à environ 50 km. En voiture : prévoir chaînes ou chaussettes.</p></div>
+<section class="vue" id="v-semaine">
+ <div class="hero">
+  <div class="titre"><div class="large"><h1>Barèges</h1><p class="dates" id="compte"></p></div></div>
+  <div class="coupe" data-coupe></div>
+ </div>
+ <div class="legende"><div class="large">Température et neige au sol estimées maintenant. Touche un lieu pour voir sa webcam.<a class="credit" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Lamongie1.jpg">Photo Kuruma33, CC BY-SA 3.0, recadrée</a></div></div>
+ <div class="large">
+  <div class="tete"><h2>Dates à ne pas rater</h2></div>
+  <ul class="dates-cles" id="echeances"></ul>
+  <div class="tete" style="margin-top:56px"><h2>La semaine</h2><button class="bouton" id="copier">Copier les menus</button></div>
+  <div class="semaine" id="jours"></div>
+  <p class="note" style="margin-top:14px">Les menus restent sur cet appareil. Pour les partager, copie-les et envoie-les.</p>
+ </div>
 </section>
 
-<section id="logement">
-<h2>Le logement</h2>
-<div id="photos"></div>
-<div class="grille">
-  <div class="carte"><h3>L'appartement</h3><p>Duplex de 34 m², 4e étage avec ascenseur.</p><ul><li>Chambre : 1 lit double 140×190</li><li>Chambre : lits superposés</li><li>Salon : canapé-lit double 140×190</li><li>Salle de bain : baignoire-douche, WC, sèche-cheveux</li></ul></div>
-  <div class="carte"><h3>Équipements</h3><ul><li>Four, micro-ondes, plaques, frigo</li><li>Bouilloire, grille-pain, appareil à raclette</li><li>Cafetière à capsules <b>Dolce Gusto</b></li><li>TV, chauffage</li><li>Casier à skis <b>408A</b>, niveau -1</li><li>Stationnement devant la résidence et parking</li></ul></div>
-  <div class="carte alerte"><h3>Non inclus</h3><ul><li><b>Pas de Wi-Fi</b></li><li><b>Draps et serviettes</b> : à apporter, ou à louer sur place auprès du partenaire</li><li>Draps : 35 € le lit double, 25 € le lit simple (tarifs indicatifs)</li><li>Exemple avec les 4 couchages : 120 €</li><li>Piscine fermée l'hiver (juillet-août seulement)</li></ul></div>
-  <div class="carte"><h3>Règles</h3><ul><li>Non fumeur, même à la fenêtre (retenue possible sur la caution)</li><li>Animaux interdits</li><li>Pas de fêtes, attention au bruit</li><li>Recharge de voiture électrique interdite sur les prises</li><li>Signaler toute casse ou anomalie dès que possible</li><li>Baisser le chauffage en sortant</li></ul></div>
-</div>
+<section class="vue" id="v-neige">
+ <div class="ciel"><div class="large haut"><h2>Neige en direct</h2></div><div class="coupe" data-coupe></div></div>
+ <div class="legende"><div class="large">Coupe schématique d'ouest en est, épaisseur de neige exagérée. Estimations Open-Meteo, pas un relevé de la station.</div></div>
+ <div class="large">
+  <h3 id="posteNom" style="font-size:44px"></h3>
+  <div class="releve" id="releve" aria-live="polite"></div>
+  <iframe id="cam" title="Webcam" allowfullscreen></iframe>
+  <p class="note"><span id="camNote"></span> <a id="camLien" target="_blank" rel="noopener">Plein écran</a>, <a target="_blank" rel="noopener" href="https://n-py.com/en/grand-tourmalet/webcams">toutes les webcams</a></p>
+  <div class="bloc"><h3>Bulletin des stations</h3>
+   <p class="note" style="margin-bottom:12px">Pistes et remontées ouvertes dans les Pyrénées. Barèges fait partie de « Grand Tourmalet ». <a target="_blank" rel="noopener" href="https://www.skiinfo.fr/pyrenees/la-mongie-bareges/bulletin-neige">Bulletin détaillé</a></p>
+   <iframe id="bulletin" title="Bulletin neige Skiinfo" height="460"></iframe></div>
+ </div>
 </section>
 
-<section id="neige">
-<h2>Neige en direct</h2>
-<div class="grille" id="meteo"><div class="carte">Chargement de la météo…</div></div>
-<p class="petit">Températures, chutes et hauteur de neige ci-dessus : estimations du modèle Open-Meteo, pas des mesures de la station. Le bulletin officiel est ci-dessous.</p>
-<h3>Bulletin des stations des Pyrénées (chercher « Grand Tourmalet »)</h3>
-<iframe title="Bulletin neige Skiinfo" src="https://www.skiinfo.fr/widget/list?open=all&regionId=21" height="460" loading="lazy"></iframe>
-<p><a target="_blank" href="https://www.skiinfo.fr/pyrenees/la-mongie-bareges/bulletin-neige">Bulletin détaillé du Grand Tourmalet</a></p>
-<h3 style="margin-top:20px">Webcams</h3>
-<div class="onglets" id="cams"></div>
-<iframe id="cam" title="Webcam" height="440" allowfullscreen></iframe>
-<p><a id="camlien" target="_blank">Ouvrir la webcam en plein écran</a> · <a target="_blank" href="https://n-py.com/en/grand-tourmalet/webcams">Toutes les webcams</a></p>
+<section class="vue" id="v-surplace">
+ <div class="large">
+  <div class="tete"><h2>Sur place</h2><a href="https://www.google.com/maps/dir/?api=1&destination=39+Route+de+Labatsus+65120+Bar%C3%A8ges" target="_blank" rel="noopener"><b>Itinéraire vers l'appart</b></a></div>
+  <div class="plan"><div id="map"></div><div><ul class="lieux" id="lieux"></ul><p class="note" id="etatcarte" style="margin-top:10px">Placement des lieux en cours.</p></div></div>
+  <div class="navette bloc"><div><h3>Navette gratuite vers les pistes</h3><p class="chiffre prix">8h30 à 17h30</p><p>Du village au parking de Tournaboup (3 km), au pied des pistes. Gratuit.</p></div><div><p><a class="bouton" target="_blank" rel="noopener" href="https://zenbus.net/bareges">Voir les navettes en direct</a> <a target="_blank" rel="noopener" href="https://www.mairie-bareges.fr/images/sejourner-bareges/navettes-communale/2026-Plan-village-bareges-WEB.pdf">Plan des arrêts (PDF)</a></p><p style="margin-top:14px">Un passage toutes les 30 à 45 min environ. Arrêts : Cinéma, Office de tourisme, CMA, Tratet, Tournaboup, puis retour par Bois de Marie. Horaires de l'hiver 2025-26, à confirmer pour 2027 à l'office de tourisme, <a href="tel:+33562921600">05 62 92 16 00</a>.</p></div></div>
+  <div class="colonnes bloc">
+   <div><h3>Cours de ski</h3><p>ESI Grand Tourmalet, rendez-vous au parking de Tournaboup.</p><p><a href="tel:+33672718969"><b>06 72 71 89 69</b></a><br><a href="mailto:contact@ecoloski.fr">contact@ecoloski.fr</a></p><p class="note">Bureau de Tournaboup de 9h à 15h. Bureau du village, face à l'office de tourisme, de 17h à 19h (20h en vacances scolaires). À confirmer pour 2027. Forfait non compris dans les cours.</p></div>
+   <div><h3>Forfaits 6 jours</h3><p><span class="chiffre prix">294 €</span> par adulte</p><p><span class="chiffre prix">267 €</span> de 5 à 17 ans</p><p><span class="chiffre prix">30 €</span> avant 5 ans, zones débutants</p><p class="note">Prix publics 2026-27, hors assurance. L'office de tourisme affiche jusqu'à 330 € et 300 € : à vérifier avant d'acheter. <a target="_blank" rel="noopener" href="https://n-py.com/fr/grand-tourmalet/forfaits-ski">Tarifs N'PY</a></p></div>
+   <div><h3>Location de skis</h3><p>Réserve en ligne avant les vacances de février.</p><p class="note">Airbnb affiche 10 % de remise sur la location dans la page du voyage.</p></div>
+  </div>
+ </div>
 </section>
 
-<section id="carte">
-<h2>Autour de l'appartement</h2>
-<div id="map"></div>
-<p class="petit" id="etatcarte">Placement des points… Les positions sont approximatives : le lien de chaque lieu ouvre la recherche dans Google Maps.</p>
-<div class="carte" id="lieux"></div>
+<section class="vue" id="v-appart">
+ <div class="photos" id="photos"></div>
+ <div class="large">
+  <div class="tete"><h2>Résidence L'Hélios, 408A</h2><p>39 route de Labatsus, 65120 Barèges</p></div>
+  <div class="colonnes">
+   <div><h3>Arriver, samedi 13</h3><p><span class="chiffre prix">16h à 20h</span></p><p>Boîte à clés. Les codes s'affichent le jour même.</p><p class="note">Prévois des chaînes ou des chaussettes. Gare de Tarbes à environ 59 km, aéroport à environ 50 km.</p></div>
+   <div><h3>Partir, samedi 20</h3><p><span class="chiffre prix">avant 11h</span></p><p>Ménage inclus. Laisse propre et nettoie l'électroménager utilisé.</p></div>
+   <div><h3>Conciergerie Atipic</h3><p><a href="tel:+33674283655"><span class="chiffre prix">06 74 28 36 55</span></a></p><p>À appeler au moins 48 h avant l'arrivée.</p><p class="note">Hors horaires : selon disponibilité, supplément possible.</p></div>
+  </div>
+  <div class="manque"><h3>Ce qu'il n'y a pas</h3><ul>
+   <li><strong>Wi-Fi</strong>Télécharge films et musique avant de partir.</li>
+   <li><strong>Draps et serviettes</strong>À apporter, ou à louer : 35 € le lit double, 25 € le simple (indicatif).</li>
+   <li><strong>Piscine en hiver</strong>Ouverte en juillet et août seulement.</li></ul></div>
+  <div class="colonnes">
+   <div><h3>Dormir</h3><ul><li>Chambre avec lit double 140×190</li><li>Chambre avec lits superposés</li><li>Canapé-lit double 140×190 au salon</li><li>Duplex de 34 m², 4e étage, ascenseur</li></ul></div>
+   <div><h3>Utiliser</h3><ul><li>Four, micro-ondes, plaques, frigo</li><li>Appareil à raclette</li><li>Cafetière Dolce Gusto, bouilloire, grille-pain</li><li>TV, sèche-cheveux</li><li>Casier à skis 408A, niveau -1</li><li>Parking devant la résidence</li></ul></div>
+   <div><h3>Respecter</h3><ul><li>Non fumeur, même à la fenêtre</li><li>Pas d'animaux, pas de fête</li><li>Pas de recharge de voiture sur les prises</li><li>Chauffage baissé en sortant</li><li>Casse à signaler dès que possible</li></ul></div>
+  </div>
+  <div class="bloc"><h3>Réservation</h3><p>1 078,92 € via Airbnb, pour 3 adultes et 2 enfants. Le code de confirmation est dans l'application Airbnb.</p><p>Agence Cocoonr : <a href="mailto:bookings@cocoonr.fr">bookings@cocoonr.fr</a></p></div>
+ </div>
 </section>
 
-<section id="ski">
-<h2>Ski</h2>
-<div class="grille">
-  <div class="carte"><h3>Navette vers les pistes</h3><p class="gros">8h30 – 17h30</p><p>Du village au parking de Tournaboup (3 km), au pied des pistes. Gratuit.</p><p><a target="_blank" href="https://zenbus.net/bareges">Navettes en temps réel</a><br><a target="_blank" href="https://www.mairie-bareges.fr/images/sejourner-bareges/navettes-communale/2026-Plan-village-bareges-WEB.pdf">Plan des arrêts (PDF)</a></p><p class="petit">Un passage toutes les 30 à 45 min environ. Arrêts : Cinéma, Office de tourisme, CMA, Tratet, Tournaboup, puis retour par Bois de Marie. Horaires de l'hiver 2025-26, à confirmer pour 2027 à l'office de tourisme, <a href="tel:+33562921600">05 62 92 16 00</a>.</p></div>
-  <div class="carte"><h3>ESI Grand Tourmalet, Barèges</h3><p>Rendez-vous : parking de Tournaboup.</p><p><a href="tel:+33672718969">06 72 71 89 69</a><br><a href="mailto:contact@ecoloski.fr">contact@ecoloski.fr</a></p><p class="petit">Bureau Tournaboup 9h-15h ; bureau du village (face à l'office de tourisme) 17h-19h, 20h en vacances scolaires. À confirmer pour 2027. Forfait non compris dans les cours.</p></div>
-  <div class="carte"><h3>Forfaits 6 jours</h3><p>Adulte : 294 €<br>5 à 17 ans : 267 €<br>Moins de 5 ans : 30 €, zones débutants</p><p class="petit">Prix publics 2026-27, hors assurance. L'office de tourisme affiche jusqu'à 330 € et 300 € : à vérifier avant d'acheter.</p><p><a target="_blank" href="https://n-py.com/fr/grand-tourmalet">Site N'PY Grand Tourmalet</a></p></div>
-  <div class="carte"><h3>Matériel</h3><p>Réserver en ligne avant les vacances de février est souvent plus simple.</p><p class="petit">Airbnb affiche une remise de 10 % sur la location de skis dans la page du voyage.</p></div>
-</div>
+<section class="vue" id="v-listes">
+ <div class="large">
+  <div class="tete" style="margin-bottom:0"><h2>Valise</h2><p id="progres"></p></div>
+  <div class="jauge"><i id="jauge"></i></div>
+  <div class="colonnes" id="listes"></div>
+  <div class="bloc"><h3>Courses</h3><textarea id="courses" rows="7" aria-label="Liste de courses" placeholder="Un article par ligne"></textarea><p class="note" style="margin-top:10px">Les listes restent sur cet appareil.</p></div>
+ </div>
 </section>
-
-<section id="repas">
-<h2>Repas de la semaine</h2>
-<div class="grille" id="menus"></div>
-<div class="carte" style="margin-top:12px"><h3>Liste de courses</h3><textarea id="courses" rows="6" placeholder="Un article par ligne"></textarea></div>
-<p class="petit">La saisie est enregistrée sur cet appareil uniquement. <button id="copier">Copier menus et courses</button></p>
-</section>
-
-<section id="valise">
-<h2>Valise</h2>
-<div class="grille" id="listes"></div>
-<p class="petit">Les cases cochées restent sur cet appareil.</p>
-</section>
-
-<section id="infos">
-<h2>Réservation</h2>
-<div class="grille">
-  <div class="carte"><h3>Réservation Airbnb</h3><p class="gros">1 078,92 €</p><p class="petit">Code de confirmation : dans l'application Airbnb.</p><p>Agence Cocoonr : <a href="mailto:bookings@cocoonr.fr">bookings@cocoonr.fr</a></p></div>
-  <div class="carte alerte"><h3>Annulation</h3><p>Gratuite avant le <b>30 janvier à 16h</b>.</p><p>Remboursement partiel si annulation avant le <b>6 février à 16h</b>.</p></div>
-</div>
-</section>
-<p class="petit">Photo d'en-tête : La Mongie, versant voisin de Barèges sur le même domaine (février 2012), par Kuruma33, <a target="_blank" href="https://commons.wikimedia.org/wiki/File:Lamongie1.jpg">Wikimedia Commons</a>, CC BY-SA 3.0, recadrée.</p>
 </main>
+
+
+<script src="leaflet.js"></script>
 <script>
-const j=Math.ceil((new Date('2027-02-13T16:00:00+01:00')-Date.now())/864e5);
-document.getElementById('compte').textContent=j>0?`Départ dans ${j} jours`:(Date.now()<new Date('2027-02-20T11:00:00+01:00')?'C\'est les vacances !':'Séjour terminé');
+const $=id=>document.getElementById(id);
+const lire=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}};
+const ecrire=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const jusqu=d=>Math.ceil((new Date(d)-Date.now())/864e5);
 
-/* Photos de l'annonce */
-'53d53bff-5343-4e36-8b71-f77afe6e5841 5a2826f0-176e-4b9b-9bb8-2d26883bd44a 81c1dd97-cb33-4f69-91e2-dc6b118ad22c 0424e822-17a3-4b8d-ae1e-1bb8f5831361 1872e1a7-9ea7-4b36-9aeb-8dd25dfe2b45 3f644a75-9a9a-421f-8a88-74271cbb5a74 c0b54456-2c8a-4f80-8e79-b305b7f618ad 5153d261-ccb7-45b5-8f7f-306f3d590d62 7a975e8b-b256-4a8e-afc2-86c3aba36227 dbc249f4-0e6b-4686-ae01-70a6460cdc3d 64cf0177-004a-4a7e-ba07-2006ca00a5cc'.split(' ').forEach((id,i)=>{const u=`https://a0.muscache.com/im/pictures/hosting/Hosting-1832564349804914927/original/${id}.jpeg`;document.getElementById('photos').insertAdjacentHTML('beforeend',`<a href="${u}" target="_blank"><img src="${u}?im_w=720" alt="Photo ${i+1} du logement" loading="lazy" referrerpolicy="no-referrer"></a>`)});
+/* Compte à rebours */
+{const n=jusqu('2027-02-13T16:00:00+01:00');
+$('compte').textContent='13 au 20 février 2027'+(n>0?`, dans ${n} jour${n>1?'s':''}`:Date.now()<new Date('2027-02-20T11:00:00+01:00')?', on y est':'')}
 
-/* Webcams */
-const CAMS=[['Tournaboup (1450 m)','baregestournaboup'],['Col du Tourmalet (2115 m)','coldutourmalet'],['La Mongie village (1750 m)','lamongievillage']];
-const boite=document.getElementById('cams');
-CAMS.forEach(([nom,id],i)=>{const b=document.createElement('button');b.textContent=nom;b.onclick=()=>{const u='https://www.skaping.com/grandtourmalet/'+id;cam.src=u;camlien.href=u;[...boite.children].forEach(c=>c.setAttribute('aria-pressed',c===b))};boite.appendChild(b);if(!i)b.click()});
-
-/* Météo */
-async function meteo(){
-  const pts=[['Barèges village',42.897,0.064,1250],['Col du Tourmalet',42.908,0.145,2115]];
-  const cartes=await Promise.all(pts.map(async([nom,la,lo,alt])=>{
-    try{
-      const d=await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&elevation=${alt}&current=temperature_2m,snow_depth,wind_speed_10m&daily=snowfall_sum&forecast_days=3&timezone=Europe%2FParis`)).json();
-      const c=d.current, n=d.daily.snowfall_sum.reduce((a,b)=>a+b,0);
-      return `<div class="carte"><h3>${nom} (${alt} m)</h3><p class="gros">${Math.round(c.temperature_2m)} °C</p><p>Neige au sol : ${c.snow_depth==null?'?':Math.round(c.snow_depth*100)+' cm'}<br>Chutes prévues sur 3 jours : ${n.toFixed(0)} cm<br>Vent : ${Math.round(c.wind_speed_10m)} km/h</p></div>`;
-    }catch(e){return `<div class="carte"><h3>${nom}</h3><p>Météo indisponible pour le moment.</p></div>`}
-  }));
-  document.getElementById('meteo').innerHTML=cartes.join('');
+/* Coupe : l'altitude place chaque lieu, la neige estimée épaissit la ligne */
+const POSTES=[
+ {nom:'Barèges',alt:1250,x:12,la:42.897,lo:.064,cam:'baregestournaboup',note:'Webcam la plus proche : Tournaboup.'},
+ {nom:'Tournaboup',alt:1450,x:37,la:42.901,lo:.094,cam:'baregestournaboup',note:'Webcam de Tournaboup.'},
+ {nom:'Tourmalet',alt:2115,x:63,la:42.908,lo:.145,cam:'coldutourmalet',note:'Webcam du col du Tourmalet.'},
+ {nom:'La Mongie',alt:1750,x:88,la:42.910,lo:.178,cam:'lamongievillage',note:'Webcam de La Mongie village.'}];
+const RELIEF=[[0,1190],[7,1225],[12,1250],[19,1345],[24,1325],[31,1430],[37,1450],[43,1650],[47,1700],[52,1960],[56,1985],[63,2115],[69,1985],[73,1960],[79,1800],[88,1750],[94,1640],[100,1610]];
+const Y=a=>58-(a-1250)/865*45;
+let choix=0;
+function epaisseur(x){
+ const p=POSTES.map(q=>[q.x,q.cm||0]);
+ if(x<=p[0][0])return p[0][1];if(x>=p[3][0])return p[3][1];
+ const i=p.findIndex(q=>q[0]>=x),[a,b]=[p[i-1],p[i]];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]);
 }
-meteo();setInterval(meteo,15*60*1000);
+function coupe(){
+ const sol=RELIEF.map(([x,a])=>[x,Y(a)]),haut=sol.map(([x,y])=>[x,y-Math.min(11,1+epaisseur(x)*.07)]);
+ const pts=l=>l.map(p=>p.map(n=>n.toFixed(2)).join()).join(' ');
+ document.querySelectorAll('[data-coupe]').forEach(c=>{
+  const neige=!!c.closest('#v-neige');
+  c.innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon fill="#143a6b" points="${pts(sol)} 100,100.500 0,100.500"/><polygon fill="#fff" points="${pts(haut)} ${pts([...sol].reverse())}"/></svg>`;
+  POSTES.forEach((p,i)=>{const b=document.createElement('button');b.className='poste';b.style.cssText=`left:${p.x}%;top:${Y(p.alt)}%`;
+   if(neige)b.setAttribute('aria-pressed',i===choix);
+   b.innerHTML=`<i></i><b>${p.t==null?'–':Math.round(p.t)+'°'}</b><span class="nom">${p.nom}</span><span class="cm">${p.cm==null?p.alt+' m':Math.round(p.cm)+' cm'}</span>`;
+   b.onclick=()=>{choix=i;if(neige)neigeVue();else location.hash='neige'};c.appendChild(b)});
+ });
+}
+function neigeVue(){
+ coupe();const p=POSTES[choix],u='https://www.skaping.com/grandtourmalet/'+p.cam,f=(v,s)=>v==null?'–':Math.round(v)+s;
+ $('posteNom').textContent=`${p.nom==='Tourmalet'?'Col du Tourmalet':p.nom}, ${p.alt} m`;
+ $('releve').innerHTML=p.panne?'<div>Météo indisponible. Recharge la page pour réessayer.</div>':`<div><span class="chiffre">${f(p.t,' °C')}</span>maintenant</div><div><span class="chiffre">${f(p.cm,' cm')}</span>de neige au sol</div><div><span class="chiffre">${f(p.chute,' cm')}</span>de neige prévue sur 3 jours</div><div><span class="chiffre">${f(p.vent,' km/h')}</span>de vent</div>`;
+ if($('cam').src!==u)$('cam').src=u;
+ $('camLien').href=u;$('camNote').textContent=p.note;
+ const w='https://www.skiinfo.fr/widget/list?open=all&regionId=21';if($('bulletin').src!==w)$('bulletin').src=w;
+}
+async function meteo(){
+ await Promise.all(POSTES.map(async(p,i)=>{try{
+  const d=await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.la}&longitude=${p.lo}&elevation=${p.alt}&current=temperature_2m,snow_depth,wind_speed_10m&daily=snowfall_sum,temperature_2m_max,temperature_2m_min&forecast_days=16&timezone=Europe%2FParis`)).json();
+  p.t=d.current.temperature_2m;p.cm=d.current.snow_depth==null?null:d.current.snow_depth*100;p.vent=d.current.wind_speed_10m;
+  p.chute=d.daily.snowfall_sum.slice(0,3).reduce((a,b)=>a+b,0);p.panne=false;
+  if(!i)d.daily.time.forEach((t,k)=>{const e=document.querySelector(`[data-date="${t}"] .temps`);if(e&&d.daily.temperature_2m_max[k]!=null)e.textContent=`${Math.round(d.daily.temperature_2m_min[k])}° / ${Math.round(d.daily.temperature_2m_max[k])}°`+(d.daily.snowfall_sum[k]>=1?`, ${Math.round(d.daily.snowfall_sum[k])} cm de neige`:'')});
+ }catch(e){if(p.t==null)p.panne=true}}));
+ coupe();if(vue==='neige')neigeVue();
+}
 
-/* Points d'intérêt : [type, nom, adresse affichée, requête de géocodage, note] */
-const COUL={'Logement':'#d63d2e','École de ski':'#1f6fb2','Courses':'#2e8b57','Location de skis':'#d98a00','Pratique':'#7a4fb5'};
-const LIEUX=[
- ['Logement','Résidence L\'Hélios','39 Route de Labatsus','39 route de Labatsus 65120 Barèges','Appartement 408A'],
- ['École de ski','Départ des cours ESI et ESF','Parking de Tournaboup',[42.9033,.1016],'Arrêt de la navette'],
- ['École de ski','ESI, bureau du village','19 rue Ramond','19 rue Ramond 65120 Barèges','06 72 71 89 69'],
- ['Courses','Vival','29 rue Ramond','29 rue Ramond 65120 Barèges','Horaires d\'hiver à vérifier'],
- ['Location de skis','Intersport Marcou','44 rue Ramond','44 rue Ramond 65120 Barèges','Skis, snowboards, raquettes'],
- ['Location de skis','Sport 2000 Locaski','4 rue Ramond','4 rue Ramond 65120 Barèges',''],
- ['École de ski','ESF, bureau du village','38 rue Ramond','38 rue Ramond 65120 Barèges',''],
- ['Pratique','Office de tourisme','Place Urbain Cazaux','place Urbain Cazaux 65120 Barèges','05 62 92 16 00']
-];
-const liste=document.getElementById('lieux');
-LIEUX.forEach(([t,n,a,q,note])=>{liste.insertAdjacentHTML('beforeend',`<div class="lieu"><span class="pastille" style="background:${COUL[t]}"></span><div><b>${n}</b> <span class="petit">· ${t}</span><br>${a}${note?' · '+note:''}<br><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(Array.isArray(q)?q.join():n.split(',')[0]+' '+a+' Barèges')}">Voir dans Google Maps</a></div></div>`)});
-(async()=>{
-  const etat=document.getElementById('etatcarte');
-  if(!window.L){etat.textContent='La carte n\'a pas pu se charger. Les liens ci-dessous restent utilisables.';return}
-  const map=L.map('map').setView([42.897,0.064],15);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin'}).addTo(map);
-  const pos=[],rates=[];
-  for(const [t,n,a,q] of LIEUX){
-    try{
-      const [la,lo]=Array.isArray(q)?q:(await(await fetch('https://data.geopf.fr/geocodage/search/?limit=1&q='+encodeURIComponent(q))).json()).features[0].geometry.coordinates.slice(0,2).reverse();
-      if(Math.abs(la-42.897)>.05||Math.abs(lo-.064)>.08)throw 0;
-      L.circleMarker([la,lo],{radius:t==='Logement'?11:8,color:'#fff',weight:2,fillColor:COUL[t],fillOpacity:1}).addTo(map).bindPopup(`<b>${n}</b><br>${a}`);
-      pos.push([la,lo]);
-    }catch(e){rates.push(n)}
-  }
-  if(pos.length)map.fitBounds(pos,{padding:[30,30]});
-  etat.textContent='Positions approximatives.'+(rates.length?' Non placés : '+rates.join(', ')+'.':'');
-})();
+/* Échéances */
+const ECH=[['2027-01-30T16:00:00+01:00','30 janv.','Dernier jour pour annuler gratuitement','Avant 16h'],['2027-02-06T16:00:00+01:00','6 févr.','Dernier jour pour un remboursement partiel','Avant 16h'],['2027-02-11T16:00:00+01:00','11 févr.','Appeler la conciergerie au <a href="tel:+33674283655">06 74 28 36 55</a>','Avant 16h, pour fixer la remise des clés',1]];
+ECH.forEach(([d,court,txt,q,act])=>{const n=jusqu(d);$('echeances').insertAdjacentHTML('beforeend',`<li class="${n<=0?'passe':act?'action':''}"><span class="chiffre">${court}</span><strong>${txt}</strong><span class="reste">${q}${n>0?`. Dans ${n} jour${n>1?'s':''}`:'. Passé'}.</span></li>`)});
 
-/* Repas */
-let repas={};try{repas=JSON.parse(localStorage.getItem('repas'))||{}}catch(e){}
-const garder=(k,v)=>{repas[k]=v;try{localStorage.setItem('repas',JSON.stringify(repas))}catch(e){}};
+/* Semaine : mêmes clés que la première version, les saisies suivent */
+const repas=lire('repas');
 const JOURS=['Samedi 13','Dimanche 14','Lundi 15','Mardi 16','Mercredi 17','Jeudi 18','Vendredi 19','Samedi 20'];
 const creneaux=i=>i===0?['Soir']:i===7?['Petit-déjeuner','Midi']:['Midi','Soir'];
-JOURS.forEach((jour,i)=>{
-  const c=document.createElement('div');c.className='carte';c.innerHTML=`<h3>${jour}</h3>`;
-  creneaux(i).forEach(m=>{const l=document.createElement('label'),x=document.createElement('input'),k=jour+' '+m;x.type='text';x.value=repas[k]||'';x.oninput=()=>garder(k,x.value);l.append(m,x);c.appendChild(l)});
-  document.getElementById('menus').appendChild(c);
-});
-courses.value=repas.courses||'';courses.oninput=()=>garder('courses',courses.value);
-copier.onclick=async()=>{
-  const t=JOURS.map((j,i)=>j+' : '+creneaux(i).map(m=>m+' = '+(repas[j+' '+m]||'?')).join(', ')).join('\n')+'\n\nCourses :\n'+courses.value;
-  try{await navigator.clipboard.writeText(t);copier.textContent='Copié'}catch(e){prompt('Copier :',t)}
-};
+const auj=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'});
+JOURS.forEach((j,i)=>{
+ const [nom,num]=j.split(' '),date='2027-02-'+num,a=document.createElement('article');a.className='jour'+(date===auj?' auj':'');a.dataset.date=date;
+ a.innerHTML=`<div class="chiffre"><small>${nom}</small>${num}</div><div>${i===0?'<p class="evt">Arrivée 16h à 20h</p>':i===7?'<p class="evt">Départ avant 11h</p>':''}<p class="temps"></p></div>`;
+ creneaux(i).forEach(m=>{const l=document.createElement('label'),x=document.createElement('textarea'),k=j+' '+m;l.className='repas';x.rows=1;x.value=repas[k]||'';x.oninput=()=>{repas[k]=x.value;ecrire('repas',repas)};l.append(m,x);a.lastChild.append(l)});
+ $('jours').append(a)});
+$('courses').value=repas.courses||'';$('courses').oninput=e=>{repas.courses=e.target.value;ecrire('repas',repas)};
+$('copier').onclick=async e=>{const t=JOURS.map((j,i)=>j+' : '+creneaux(i).map(m=>m+' = '+(repas[j+' '+m]||'?')).join(', ')).join('\n')+'\n\nCourses :\n'+(repas.courses||'');
+ try{await navigator.clipboard.writeText(t);e.target.textContent='Menus copiés'}catch(_){e.target.textContent='Copie refusée par le navigateur'}setTimeout(()=>e.target.textContent='Copier les menus',2500)};
+
+/* Photos */
+'53d53bff-5343-4e36-8b71-f77afe6e5841 5a2826f0-176e-4b9b-9bb8-2d26883bd44a 81c1dd97-cb33-4f69-91e2-dc6b118ad22c 0424e822-17a3-4b8d-ae1e-1bb8f5831361 1872e1a7-9ea7-4b36-9aeb-8dd25dfe2b45 3f644a75-9a9a-421f-8a88-74271cbb5a74 c0b54456-2c8a-4f80-8e79-b305b7f618ad 5153d261-ccb7-45b5-8f7f-306f3d590d62 7a975e8b-b256-4a8e-afc2-86c3aba36227 dbc249f4-0e6b-4686-ae01-70a6460cdc3d 64cf0177-004a-4a7e-ba07-2006ca00a5cc'.split(' ').forEach((id,i)=>{const u=`https://a0.muscache.com/im/pictures/hosting/Hosting-1832564349804914927/original/${id}.jpeg`;$('photos').insertAdjacentHTML('beforeend',`<a href="${u}" target="_blank" rel="noopener"><img src="${u}?im_w=${i?720:1200}" alt="Photo ${i+1} du logement" loading="lazy" referrerpolicy="no-referrer"></a>`)});
+
+/* Carte */
+const COUL={'Logement':'#c9302a','École de ski':'#1668c7','Courses':'#1f8a50','Location de skis':'#e08a00','Pratique':'#143a6b'};
+const LIEUX=[['Logement','Résidence L\'Hélios','39 route de Labatsus','39 route de Labatsus 65120 Barèges'],['École de ski','Départ des cours ESI et ESF','Parking de Tournaboup, arrêt de la navette',[42.9033,.1016]],['École de ski','ESI, bureau du village','19 rue Ramond','19 rue Ramond 65120 Barèges'],['École de ski','ESF, bureau du village','38 rue Ramond','38 rue Ramond 65120 Barèges'],['Courses','Vival','29 rue Ramond','29 rue Ramond 65120 Barèges'],['Location de skis','Intersport Marcou','44 rue Ramond','44 rue Ramond 65120 Barèges'],['Location de skis','Sport 2000 Locaski','4 rue Ramond','4 rue Ramond 65120 Barèges'],['Pratique','Office de tourisme','Place Urbain Cazaux, 05 62 92 16 00','place Urbain Cazaux 65120 Barèges']];
+const REP=[];let map,libre=true;
+function cadrer(){const ok=REP.filter(Boolean);if(libre&&map&&ok.length&&$('map').clientWidth)map.fitBounds(ok.map(m=>m.getLatLng()),{padding:[40,40],animate:false})}
+['pointerdown','keydown'].forEach(e=>$('map').addEventListener(e,()=>libre=false));
+LIEUX.forEach(([t,n,a,q],i)=>{const li=document.createElement('li');li.style.setProperty('--c',COUL[t]);li.innerHTML=`<button><strong>${n}</strong><span>${t}, ${a}</span></button><a target="_blank" rel="noopener" aria-label="${n} dans Google Maps" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(Array.isArray(q)?q.join():n.split(',')[0]+' '+a.split(',')[0]+' Barèges')}">Y aller</a>`;
+ li.firstChild.onclick=()=>{if(REP[i]){libre=false;map.setView(REP[i].getLatLng(),17);REP[i].openPopup();if(innerWidth<860)$('map').scrollIntoView({block:'center'})}};$('lieux').append(li)});
+async function carte(){
+ if(map)return;if(!window.L){$('etatcarte').textContent='La carte n\'a pas chargé. Les liens « Y aller » fonctionnent.';return}
+ map=L.map('map',{scrollWheelZoom:false}).setView([42.897,.064],15);
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin'}).addTo(map);
+ new ResizeObserver(()=>{if($('map').clientWidth){map.invalidateSize({pan:false});cadrer()}}).observe($('map'));
+ const rates=[];
+ await Promise.all(LIEUX.map(async([t,n,a,q],i)=>{try{
+  const [la,lo]=Array.isArray(q)?q:(await(await fetch('https://data.geopf.fr/geocodage/search/?limit=1&q='+encodeURIComponent(q))).json()).features[0].geometry.coordinates.slice(0,2).reverse();
+  if(Math.abs(la-42.897)>.05||Math.abs(lo-.064)>.08)throw 0;
+  REP[i]=L.circleMarker([la,lo],{radius:t==='Logement'?13:9,color:'#fff',weight:3,fillColor:COUL[t],fillOpacity:1}).addTo(map).bindPopup(`<b>${n}</b><br>${a}`);
+ }catch(e){rates.push(n)}}));
+ cadrer();
+ $('etatcarte').textContent='Positions approximatives.'+(rates.length?' Non placés : '+rates.join(', ')+'.':'');
+}
 
 /* Valise */
-const LISTES={'Pour le logement':['Draps (ou location sur place)','Serviettes','Capsules Dolce Gusto','Sel, huile, épices','Éponge, liquide vaisselle, sacs poubelle','Papier toilette','Jeux (pas de Wi-Fi)','Films téléchargés à l\'avance'],
-'Pour le ski':['Vestes et pantalons de ski','Sous-couches et chaussettes','Gants, bonnets, tours de cou','Casques','Masques et lunettes de soleil','Crème solaire et baume à lèvres','Après-ski'],
-'Papiers et voiture':['Pièces d\'identité, carte Vitale, mutuelle','Assurance ski','Chaînes ou chaussettes à neige','Trousse à pharmacie']};
-const zone=document.getElementById('listes');
-let coches={};try{coches=JSON.parse(localStorage.getItem('valise'))||{}}catch(e){}
-for(const [titre,items] of Object.entries(LISTES)){
-  const c=document.createElement('div');c.className='carte';c.innerHTML=`<h3>${titre}</h3>`;
-  items.forEach(x=>{const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.checked=!!coches[x];i.onchange=()=>{coches[x]=i.checked;try{localStorage.setItem('valise',JSON.stringify(coches))}catch(e){}};l.append(i,x);c.appendChild(l)});
-  zone.appendChild(c);
+const LISTES={'Logement':['Draps (ou location sur place)','Serviettes','Capsules Dolce Gusto','Sel, huile, épices','Éponge, liquide vaisselle, sacs poubelle','Papier toilette','Jeux (pas de Wi-Fi)','Films téléchargés à l\'avance'],'Ski':['Vestes et pantalons de ski','Sous-couches et chaussettes','Gants, bonnets, tours de cou','Casques','Masques et lunettes de soleil','Crème solaire et baume à lèvres','Après-ski'],'Papiers et voiture':['Pièces d\'identité, carte Vitale, mutuelle','Assurance ski','Chaînes ou chaussettes à neige','Trousse à pharmacie']};
+const coches=lire('valise'),tous=Object.values(LISTES).flat();
+const progres=()=>{const n=tous.filter(x=>coches[x]).length;$('progres').textContent=n===tous.length?'Tout est prêt':`${n} sur ${tous.length} prêts`;$('jauge').style.width=n/tous.length*100+'%'};
+for(const[t,items]of Object.entries(LISTES)){const c=document.createElement('div');c.innerHTML=`<h3>${t}</h3>`;items.forEach(x=>{const l=document.createElement('label'),i=document.createElement('input');l.className='coche';i.type='checkbox';i.checked=!!coches[x];i.onchange=()=>{coches[x]=i.checked;ecrire('valise',coches);progres()};l.append(i,x);c.append(l)});$('listes').append(c)}
+progres();
+
+/* Vues */
+let vue;
+function aller(){
+ vue=location.hash.slice(1);if(!$('v-'+vue))vue='semaine';
+ document.querySelectorAll('.vue').forEach(v=>v.classList.toggle('active',v.id==='v-'+vue));
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+vue?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ scrollTo(0,0);if(vue==='neige')neigeVue();if(vue==='surplace')carte();
 }
+addEventListener('hashchange',aller);coupe();aller();meteo();setInterval(meteo,9e5);
 </script>
 </body>
 </html>
