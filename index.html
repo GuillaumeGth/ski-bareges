@@ -174,7 +174,7 @@ LIEUX.forEach(([t,n,a,,note])=>{liste.insertAdjacentHTML('beforeend',`<div class
   const etat=document.getElementById('etatcarte');
   if(!window.L){etat.textContent='La carte n\'a pas pu se charger. Les liens ci-dessous restent utilisables.';return}
   const map=L.map('map').setView([42.897,0.064],15);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap © CARTO',maxZoom:19}).addTo(map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin'}).addTo(map);
   const pos=[],rates=[];
   for(const [t,n,a,q] of LIEUX){
     try{
