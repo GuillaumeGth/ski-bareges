@@ -149,6 +149,13 @@ iframe{display:block;width:100%;border:0;background:var(--givre)}
 .rep svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .leaflet-tooltip.etq{font:400 14px/1.25 Sofia,sans-serif;color:var(--encre);border:0;border-radius:0;padding:5px 8px;box-shadow:0 1px 3px rgba(15,47,89,.35)}
 .etq b{display:block}
+.bulle{font:400 15px/1.35 Sofia,sans-serif;color:var(--encre)}
+.bulle img{display:none;width:100%;height:100px;object-fit:cover;background:var(--givre)}
+.bulle .haut2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:8px 0 6px}.bulle h4{margin:0;font-size:17px}.bulle .chiffre{font-size:26px;white-space:nowrap}
+@media(min-width:860px){.bulle img{display:block}}
+.bulle dl{margin:0 0 10px}.bulle dl div{display:grid;grid-template-columns:82px 1fr;gap:8px;padding:4px 0;border-top:1px solid var(--trait)}
+.bulle dt{color:var(--doux);font-size:14px}.bulle dd{margin:0;font-weight:600}
+.logis{scroll-margin-top:72px}
 .logis{border-top:4px solid var(--c);padding-top:18px;margin-top:48px}
 .logis .entete{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:baseline;margin-bottom:14px}
 .logis .entete .chiffre{font-size:44px}
@@ -298,7 +305,7 @@ iframe{display:block;width:100%;border:0;background:var(--givre)}
  <div class="large">
   <div class="tete"><h2>Trois logements</h2><p class="note">Semaine du 13 au 20 février 2027, à 5</p></div>
   <div id="carteLog"></div>
-  <p class="note" style="margin-top:10px">Positions approximatives pour les deux maisons. Temps en voiture sur route dégagée, jusqu'au parking de Tournaboup.</p>
+  <p class="note" style="margin-top:10px">Touche un logement pour voir ses informations. Positions approximatives pour les deux maisons. Temps en voiture sur route dégagée, jusqu'au parking de Tournaboup.</p>
   <div id="logis"></div>
   <p class="sources" style="margin-top:32px">Prix relevés le 30 décembre 2026 sur les annonces, sauf Maison Barèges (prix non affiché, à confirmer). Frais éventuels et taxe de séjour en plus pour les deux maisons.</p>
  </div>
@@ -427,16 +434,22 @@ const LOGIS=[
   i:{'Surface':'Pas indiquée dans l’annonce','Chambres':'2, plus un canapé-lit','Pistes en voiture':'17 min (11 km)','Pistes sans voiture':'10 min à pied, puis 25 min de bus à 2 €','Wi-Fi':'Oui','Ménage':'À faire soi-même','Annulation gratuite':"Jusqu'à 30 jours avant l'arrivée"}}];
 LOGIS.forEach(l=>{const ph=l.ph||[...document.querySelectorAll('#photos a')].map(a=>a.href);
  $('logis').insertAdjacentHTML('beforeend',`<article class="logis" style="--c:${l.c}"><div class="entete"><h3>${l.n}</h3><span class="chiffre">${l.p}</span></div><div class="bande" tabindex="0" aria-label="Photos, ${l.n}">${ph.map((u,i)=>`<a href="${u}" target="_blank" rel="noopener noreferrer"><img src="${u}${l.ph?'':'?im_w=720'}" alt="Photo ${i+1}, ${l.n}" loading="lazy" referrerpolicy="no-referrer"></a>`).join('')}</div><dl class="infos">${Object.entries(l.i).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><a class="bouton" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="${l.url}">Voir l'annonce ${l.ou}</a></article>`)});
-let mapLog;
+let mapLog,touche=false;
 function carteLog(){
  if(mapLog||!window.L)return;
- mapLog=L.map('carteLog',{scrollWheelZoom:false,zoomSnap:.25});
+ mapLog=L.map('carteLog',{scrollWheelZoom:false,zoomSnap:.25});mapLog.zoomControl.setPosition('bottomleft');
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin'}).addTo(mapLog);
  const M='<path d="M4 11 12 4l8 7M6 10v10h12V10"/>',I='<path d="M6 21V4h12v17M4 21h16M10 8h1M14 8h1M10 12h1M14 12h1M10 16h1M14 16h1"/>',S='<circle cx="15.500" cy="4.500" r="1.600" fill="#fff"/><path d="M13.500 8 9.500 11l4 2.500-2 4.500M13.500 8l2.500 3h3.500M3 15.500l17 6"/>';
- const pose=(ll,c,d,t,dir)=>L.marker(ll,{icon:L.divIcon({className:'',iconSize:[38,38],html:`<span class="rep" style="--c:${c}"><svg viewBox="0 0 24 24">${d}</svg></span>`})}).addTo(mapLog).bindTooltip(t,{permanent:true,direction:dir,className:'etq',offset:dir==='top'?[0,-20]:dir==='bottom'?[c==='#b5472a'&&innerWidth<860?-16:0,20]:[-20,0]});
- LOGIS.forEach((l,i)=>pose(l.ll,l.c,i?M:I,`<b>${['Hélios, réservé','Maison Barèges','Esquièze-Sère'][i]}</b>${l.p}`,l.dir));
+ const pose=(ll,c,d,t,dir)=>L.marker(ll,{icon:L.divIcon({className:'',iconSize:[38,38],html:`<span class="rep" style="--c:${c}"><svg viewBox="0 0 24 24">${d}</svg></span>`})}).addTo(mapLog).bindTooltip(t,{permanent:true,interactive:true,direction:dir,className:'etq',offset:dir==='top'?[0,-20]:dir==='bottom'?[c==='#b5472a'&&innerWidth<860?-16:0,20]:[-20,0]});
+ const reps=LOGIS.map((l,i)=>pose(l.ll,l.c,i?M:I,`<b>${['Hélios, réservé','Maison Barèges','Esquièze-Sère'][i]}</b>${l.p}`,l.dir));
+ const petit=innerWidth<860;
+ reps.forEach((m,i)=>{const l=LOGIS[i],f=document.querySelectorAll('.logis')[i],im=f.querySelector('img').src,d=document.createElement('div');d.className='bulle';
+  d.innerHTML=`<img src="${im}" alt="" referrerpolicy="no-referrer"><div class="haut2"><h4>${l.n}</h4><span class="chiffre">${l.p}</span></div><dl>${[['Surface','Surface'],['Chambres','Chambres'],['En voiture','Pistes en voiture'],['Sans voiture','Pistes sans voiture'],['Wi-Fi','Wi-Fi']].map(([t,k])=>`<div><dt>${t}</dt><dd>${l.i[k].split(/ : |, bonne/)[0]}</dd></div>`).join('')}</dl><button class="bouton">Voir les photos</button>`;
+  d.querySelector('button').onclick=()=>f.scrollIntoView({block:'start'});
+  m.bindPopup(d,{minWidth:petit?250:300,maxWidth:petit?250:300,autoPanPadding:[10,10]});
+  m.on('popupopen',()=>{touche=true;reps.forEach(x=>x.closeTooltip())}).on('popupclose',()=>reps.forEach(x=>x.openTooltip()))});
  pose([42.9033,.1016],'#1668c7',S,'<b>Pistes et cours</b>Tournaboup','bottom');
- let touche=false;const cadre=()=>{if($('carteLog').clientWidth){mapLog.invalidateSize({pan:false});if(!touche)mapLog.fitBounds([...LOGIS.map(l=>l.ll),[42.9033,.1016]],{padding:[innerWidth<860?54:62,62],animate:false})}};
+ const cadre=()=>{if($('carteLog').clientWidth){mapLog.invalidateSize({pan:false});if(!touche)mapLog.fitBounds([...LOGIS.map(l=>l.ll),[42.9033,.1016]],{padding:[innerWidth<860?54:62,62],animate:false})}};
  ['pointerdown','keydown'].forEach(e=>$('carteLog').addEventListener(e,()=>touche=true));
  cadre();new ResizeObserver(cadre).observe($('carteLog'));
 }
