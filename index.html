@@ -300,7 +300,7 @@ iframe{display:block;width:100%;border:0;background:var(--givre)}
   <div id="carteLog"></div>
   <p class="note" style="margin-top:10px">Positions approximatives pour les deux maisons. Temps en voiture sur route dégagée, jusqu'au parking de Tournaboup.</p>
   <div id="logis"></div>
-  <p class="sources" style="margin-top:32px">Prix relevés le 30 décembre 2026 sur les annonces, frais éventuels et taxe de séjour en plus pour les deux maisons.</p>
+  <p class="sources" style="margin-top:32px">Prix relevés le 30 décembre 2026 sur les annonces, sauf Maison Barèges (prix non affiché, à confirmer). Frais éventuels et taxe de séjour en plus pour les deux maisons.</p>
  </div>
 </section>
 
@@ -419,9 +419,9 @@ const LBC='https://img.leboncoin.fr/api/v1/lbcpb1/images/',lbc=l=>l.split(' ').m
 const LOGIS=[
  {n:'Hélios, réservé',p:'1 079 €',c:'#5b3fb0',ll:[42.895823,.061082],dir:'top',url:'https://www.airbnb.fr/rooms/1832564349804914927',ou:'Airbnb',ph:null,
   i:{'Surface':'34 m², en duplex','Chambres':'2, plus un canapé-lit','Pistes en voiture':'5 min (3,5 km)','Pistes sans voiture':'Skibus gratuit, arrêt Hélios','Wi-Fi':'Non','Ménage':'Inclus','Annulation gratuite':"Jusqu'au 30 janvier, 16h"}},
- {n:'Maison à Cabadur, Barèges',p:'Prix à demander',c:'#b5472a',ll:[42.89222,.05146],dir:'bottom',url:'https://www.leboncoin.fr/ad/locations_saisonnieres/2949552257',ou:'leboncoin',
+ {n:'Maison Barèges',p:'800 €',c:'#b5472a',ll:[42.89222,.05146],dir:'bottom',url:'https://www.leboncoin.fr/ad/locations_saisonnieres/2949552257',ou:'leboncoin',
   ph:lbc('58052f1f44e4b45ea07c16d190074dcedf8162cf acdc45a0fed45b67d173706e5e95e5af59f8b173 ef7bcc2b7fe3d632659dd47785415766c9835dc0 9367cca241101b5c78254b2806391fb0e8d02d53 bf00d40413d239978c6477d1eacd0303af24689e 2ddd781ef51e07a24347c591b10e514e44e2e17d d4b37f9c8dca1089153d3c67d6a9ecc2e3bd5577 a767fdee25b2930298945c5e7fbaa852b2f724fe'),
-  i:{'Surface':'Pas indiquée dans l’annonce','Chambres':'3 : deux lits doubles, lits superposés et lit tiroir','Pistes en voiture':'7 min (4,6 km)','Pistes sans voiture':'8 min à pied, puis skibus gratuit','Wi-Fi':'Non, bonne 4G/5G selon le propriétaire','Équipement':'Lave-linge, lave-vaisselle, poêle à granulés, garage','Ménage et annulation':'À demander'}},
+  i:{'Surface':'Pas indiquée dans l’annonce','Chambres':'3 : deux lits doubles, lits superposés et lit tiroir','Pistes en voiture':'7 min (4,6 km)','Pistes sans voiture':'8 min à pied, puis skibus gratuit','Wi-Fi':'Non, bonne 4G/5G selon le propriétaire','Équipement':'Lave-linge, lave-vaisselle, poêle à granulés, garage','Prix, ménage et annulation':'À confirmer avec le propriétaire'}},
  {n:'Maison à Esquièze-Sère',p:'Dès 790 €',c:'#0f6e56',ll:[42.877,-.001],dir:'top',url:'https://www.leboncoin.fr/ad/locations_saisonnieres/2954716588',ou:'leboncoin',
   ph:lbc('bee6bfeedff6a68f7e8777bf01167ec89c20fe39 2c7fea3da38b1cff1d8ba1319bb0545c5da0dacb 0b9b4a0ff8f06c3dda13e54cc5bf7f1bf1f0850c 5777c3749de02223b8c68419ab2b9f3f755dd634 ceed3f9bd257912a4fd0ba635714aea06c74cd42 4f2424ebbe97f385c8ae12ce3d444e83ea1e7def d1b8d5129dafb22fca23ed885efb7cd776233a94 b023c590372cbdeb7506cf5f033b398b507d13eb 5bad7f1bf5093e46a0f20570cf249fe24c6242ed 0aad04503cdffca2c8d7bc30ce5f22204a2cd0c7 c5b1e09fd6cd7d78a140a066f0f8cd132314b60f ba348d4e0b6c7be07738114b78e7b3ebba7c3069 a2fd88b9af2adcf61a9f4222b11f92a8245653b7 0a9737ead1c3cda96abbaefbb06eb8f34b152959 987ddfa2e14152a07a0e42e5a18ef8696b823ea6 gh0b3bd9b5c298fc6ecc77433639c116d8ee2e25 7e88ca1aafe5ee30ea8fe243093167ef8ba7d764 f9b0f844c0acf99e5060489b4f8ccf2d34511b26 a2c5986a3d7b495dd2608f0d26a318423b7be11e 86d7a97321d7ed24e18550a1942c2c4c82cc2bec'),
   i:{'Surface':'Pas indiquée dans l’annonce','Chambres':'2, plus un canapé-lit','Pistes en voiture':'17 min (11 km)','Pistes sans voiture':'10 min à pied, puis 25 min de bus à 2 €','Wi-Fi':'Oui','Ménage':'À faire soi-même','Annulation gratuite':"Jusqu'à 30 jours avant l'arrivée"}}];
@@ -434,7 +434,7 @@ function carteLog(){
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin'}).addTo(mapLog);
  const M='<path d="M4 11 12 4l8 7M6 10v10h12V10"/>',I='<path d="M6 21V4h12v17M4 21h16M10 8h1M14 8h1M10 12h1M14 12h1M10 16h1M14 16h1"/>',S='<circle cx="15.500" cy="4.500" r="1.600" fill="#fff"/><path d="M13.500 8 9.500 11l4 2.500-2 4.500M13.500 8l2.500 3h3.500M3 15.500l17 6"/>';
  const pose=(ll,c,d,t,dir)=>L.marker(ll,{icon:L.divIcon({className:'',iconSize:[38,38],html:`<span class="rep" style="--c:${c}"><svg viewBox="0 0 24 24">${d}</svg></span>`})}).addTo(mapLog).bindTooltip(t,{permanent:true,direction:dir,className:'etq',offset:dir==='top'?[0,-20]:dir==='bottom'?[c==='#b5472a'&&innerWidth<860?-16:0,20]:[-20,0]});
- LOGIS.forEach((l,i)=>pose(l.ll,l.c,i?M:I,`<b>${['Hélios, réservé','Cabadur','Esquièze-Sère'][i]}</b>${l.p}`,l.dir));
+ LOGIS.forEach((l,i)=>pose(l.ll,l.c,i?M:I,`<b>${['Hélios, réservé','Maison Barèges','Esquièze-Sère'][i]}</b>${l.p}`,l.dir));
  pose([42.9033,.1016],'#1668c7',S,'<b>Pistes et cours</b>Tournaboup','bottom');
  let touche=false;const cadre=()=>{if($('carteLog').clientWidth){mapLog.invalidateSize({pan:false});if(!touche)mapLog.fitBounds([...LOGIS.map(l=>l.ll),[42.9033,.1016]],{padding:[innerWidth<860?54:62,62],animate:false})}};
  ['pointerdown','keydown'].forEach(e=>$('carteLog').addEventListener(e,()=>touche=true));
