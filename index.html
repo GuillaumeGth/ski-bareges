@@ -143,6 +143,24 @@ iframe{display:block;width:100%;border:0;background:var(--givre)}
 .manque ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:10px 40px}
 .manque strong{display:block;font-size:19px}
 
+/* Logements */
+#carteLog{height:380px;background:var(--givre);z-index:0}
+.rep{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:2px solid #fff;color:#fff;background:var(--c)}
+.rep svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.leaflet-tooltip.etq{font:400 14px/1.25 Sofia,sans-serif;color:var(--encre);border:0;border-radius:0;padding:5px 8px;box-shadow:0 1px 3px rgba(15,47,89,.35)}
+.etq b{display:block}
+.logis{border-top:4px solid var(--c);padding-top:18px;margin-top:48px}
+.logis .entete{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.logis .entete .chiffre{font-size:44px}
+.logis h3{font-size:36px}
+.bande{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,300px);gap:4px;overflow-x:auto;scroll-snap-type:x proximity}
+.bande a{scroll-snap-align:start}
+.bande img{display:block;width:100%;height:220px;object-fit:cover;background:var(--givre)}
+.infos{display:grid;gap:0 32px;margin:14px 0 18px}
+.infos div{padding:9px 0;border-bottom:1px solid var(--trait)}
+.infos dt{color:var(--doux);font-size:15px}.infos dd{margin:0;font-weight:600}
+@media(min-width:860px){#carteLog{height:460px}.infos{grid-template-columns:repeat(3,1fr)}}
+
 /* Listes */
 .jauge{height:14px;background:var(--givre);margin:8px 0 32px}
 .jauge i{display:block;height:100%;width:0;background:var(--encre);transition:width .25s}
@@ -189,6 +207,7 @@ iframe{display:block;width:100%;border:0;background:var(--givre)}
  <a href="#neige"><svg viewBox="0 0 24 24"><path d="M2 20 9 7l4 7 2-3 7 9zM7 11l2 2 2-2"/></svg>Neige</a>
  <a href="#surplace"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.200"/></svg>Sur place</a>
  <a href="#appart"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M6 9v11h12V9M10 20v-6h4v6"/></svg>Appart</a>
+ <a href="#logements"><svg viewBox="0 0 24 24"><path d="M2 12 8 6l6 6M4 11v8h8v-8M14 8l3-3 5 5M20 9v10h-5"/></svg>Comparer</a>
  <a href="#listes"><svg viewBox="0 0 24 24"><path d="m3 6 2 2 3-4M3 16l2 2 3-4M12 6h9M12 16h9"/></svg>Listes</a>
 </div></nav>
 
@@ -272,6 +291,16 @@ iframe{display:block;width:100%;border:0;background:var(--givre)}
    <div><h3>Respecter</h3><ul><li>Non fumeur, même à la fenêtre</li><li>Pas d'animaux, pas de fête</li><li>Pas de recharge de voiture sur les prises</li><li>Chauffage baissé en sortant</li><li>Casse à signaler dès que possible</li></ul></div>
   </div>
   <div class="bloc"><h3>Réservation</h3><p>1 078,92 € via Airbnb, pour 3 adultes et 2 enfants. Le code de confirmation est dans l'application Airbnb.</p><p>Agence Cocoonr : <a href="mailto:bookings@cocoonr.fr">bookings@cocoonr.fr</a></p><p class="sources">Source : <a target="_blank" rel="noopener" href="https://www.airbnb.fr/rooms/1832564349804914927">annonce Airbnb de l'appartement</a></p></div>
+ </div>
+</section>
+
+<section class="vue" id="v-logements">
+ <div class="large">
+  <div class="tete"><h2>Trois logements</h2><p class="note">Semaine du 13 au 20 février 2027, à 5</p></div>
+  <div id="carteLog"></div>
+  <p class="note" style="margin-top:10px">Positions approximatives pour les deux maisons. Temps en voiture sur route dégagée, jusqu'au parking de Tournaboup.</p>
+  <div id="logis"></div>
+  <p class="sources" style="margin-top:32px">Prix relevés le 30 décembre 2026 sur les annonces, frais éventuels et taxe de séjour en plus pour les deux maisons.</p>
  </div>
 </section>
 
@@ -385,6 +414,33 @@ async function carte(){
  $('etatcarte').textContent='Positions approximatives.'+(rates.length?' Non placés : '+rates.join(', ')+'.':'');
 }
 
+/* Logements */
+const LBC='https://img.leboncoin.fr/api/v1/lbcpb1/images/',lbc=l=>l.split(' ').map(h=>LBC+h.slice(0,2)+'/'+h.slice(2,4)+'/'+h.slice(4,6)+'/'+h+'.jpg?rule=ad-large');
+const LOGIS=[
+ {n:'Hélios, réservé',p:'1 079 €',c:'#5b3fb0',ll:[42.895823,.061082],dir:'top',url:'https://www.airbnb.fr/rooms/1832564349804914927',ou:'Airbnb',ph:null,
+  i:{'Surface':'34 m², en duplex','Chambres':'2, plus un canapé-lit','Pistes en voiture':'5 min (3,5 km)','Pistes sans voiture':'Skibus gratuit, arrêt Hélios','Wi-Fi':'Non','Ménage':'Inclus','Annulation gratuite':"Jusqu'au 30 janvier, 16h"}},
+ {n:'Maison à Cabadur, Barèges',p:'Prix à demander',c:'#b5472a',ll:[42.89222,.05146],dir:'bottom',url:'https://www.leboncoin.fr/ad/locations_saisonnieres/2949552257',ou:'leboncoin',
+  ph:lbc('58052f1f44e4b45ea07c16d190074dcedf8162cf acdc45a0fed45b67d173706e5e95e5af59f8b173 ef7bcc2b7fe3d632659dd47785415766c9835dc0 9367cca241101b5c78254b2806391fb0e8d02d53 bf00d40413d239978c6477d1eacd0303af24689e 2ddd781ef51e07a24347c591b10e514e44e2e17d d4b37f9c8dca1089153d3c67d6a9ecc2e3bd5577 a767fdee25b2930298945c5e7fbaa852b2f724fe'),
+  i:{'Surface':'Pas indiquée dans l’annonce','Chambres':'3 : deux lits doubles, lits superposés et lit tiroir','Pistes en voiture':'7 min (4,6 km)','Pistes sans voiture':'8 min à pied, puis skibus gratuit','Wi-Fi':'Non, bonne 4G/5G selon le propriétaire','Équipement':'Lave-linge, lave-vaisselle, poêle à granulés, garage','Ménage et annulation':'À demander'}},
+ {n:'Maison à Esquièze-Sère',p:'Dès 790 €',c:'#0f6e56',ll:[42.877,-.001],dir:'top',url:'https://www.leboncoin.fr/ad/locations_saisonnieres/2954716588',ou:'leboncoin',
+  ph:lbc('bee6bfeedff6a68f7e8777bf01167ec89c20fe39 2c7fea3da38b1cff1d8ba1319bb0545c5da0dacb 0b9b4a0ff8f06c3dda13e54cc5bf7f1bf1f0850c 5777c3749de02223b8c68419ab2b9f3f755dd634 ceed3f9bd257912a4fd0ba635714aea06c74cd42 4f2424ebbe97f385c8ae12ce3d444e83ea1e7def d1b8d5129dafb22fca23ed885efb7cd776233a94 b023c590372cbdeb7506cf5f033b398b507d13eb 5bad7f1bf5093e46a0f20570cf249fe24c6242ed 0aad04503cdffca2c8d7bc30ce5f22204a2cd0c7 c5b1e09fd6cd7d78a140a066f0f8cd132314b60f ba348d4e0b6c7be07738114b78e7b3ebba7c3069 a2fd88b9af2adcf61a9f4222b11f92a8245653b7 0a9737ead1c3cda96abbaefbb06eb8f34b152959 987ddfa2e14152a07a0e42e5a18ef8696b823ea6 gh0b3bd9b5c298fc6ecc77433639c116d8ee2e25 7e88ca1aafe5ee30ea8fe243093167ef8ba7d764 f9b0f844c0acf99e5060489b4f8ccf2d34511b26 a2c5986a3d7b495dd2608f0d26a318423b7be11e 86d7a97321d7ed24e18550a1942c2c4c82cc2bec'),
+  i:{'Surface':'Pas indiquée dans l’annonce','Chambres':'2, plus un canapé-lit','Pistes en voiture':'17 min (11 km)','Pistes sans voiture':'10 min à pied, puis 25 min de bus à 2 €','Wi-Fi':'Oui','Ménage':'À faire soi-même','Annulation gratuite':"Jusqu'à 30 jours avant l'arrivée"}}];
+LOGIS.forEach(l=>{const ph=l.ph||[...document.querySelectorAll('#photos a')].map(a=>a.href);
+ $('logis').insertAdjacentHTML('beforeend',`<article class="logis" style="--c:${l.c}"><div class="entete"><h3>${l.n}</h3><span class="chiffre">${l.p}</span></div><div class="bande" tabindex="0" aria-label="Photos, ${l.n}">${ph.map((u,i)=>`<a href="${u}" target="_blank" rel="noopener noreferrer"><img src="${u}${l.ph?'':'?im_w=720'}" alt="Photo ${i+1}, ${l.n}" loading="lazy" referrerpolicy="no-referrer"></a>`).join('')}</div><dl class="infos">${Object.entries(l.i).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><a class="bouton" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="${l.url}">Voir l'annonce ${l.ou}</a></article>`)});
+let mapLog;
+function carteLog(){
+ if(mapLog||!window.L)return;
+ mapLog=L.map('carteLog',{scrollWheelZoom:false,zoomSnap:.25});
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin'}).addTo(mapLog);
+ const M='<path d="M4 11 12 4l8 7M6 10v10h12V10"/>',I='<path d="M6 21V4h12v17M4 21h16M10 8h1M14 8h1M10 12h1M14 12h1M10 16h1M14 16h1"/>',S='<circle cx="15.500" cy="4.500" r="1.600" fill="#fff"/><path d="M13.500 8 9.500 11l4 2.500-2 4.500M13.500 8l2.500 3h3.500M3 15.500l17 6"/>';
+ const pose=(ll,c,d,t,dir)=>L.marker(ll,{icon:L.divIcon({className:'',iconSize:[38,38],html:`<span class="rep" style="--c:${c}"><svg viewBox="0 0 24 24">${d}</svg></span>`})}).addTo(mapLog).bindTooltip(t,{permanent:true,direction:dir,className:'etq',offset:dir==='top'?[0,-20]:dir==='bottom'?[c==='#b5472a'&&innerWidth<860?-16:0,20]:[-20,0]});
+ LOGIS.forEach((l,i)=>pose(l.ll,l.c,i?M:I,`<b>${['Hélios, réservé','Cabadur','Esquièze-Sère'][i]}</b>${l.p}`,l.dir));
+ pose([42.9033,.1016],'#1668c7',S,'<b>Pistes et cours</b>Tournaboup','bottom');
+ let touche=false;const cadre=()=>{if($('carteLog').clientWidth){mapLog.invalidateSize({pan:false});if(!touche)mapLog.fitBounds([...LOGIS.map(l=>l.ll),[42.9033,.1016]],{padding:[innerWidth<860?54:62,62],animate:false})}};
+ ['pointerdown','keydown'].forEach(e=>$('carteLog').addEventListener(e,()=>touche=true));
+ cadre();new ResizeObserver(cadre).observe($('carteLog'));
+}
+
 /* Valise */
 const LISTES={'Logement':['Draps (ou location sur place)','Serviettes','Capsules Dolce Gusto','Sel, huile, épices','Éponge, liquide vaisselle, sacs poubelle','Papier toilette','Jeux (pas de Wi-Fi)','Films téléchargés à l\'avance'],'Ski':['Vestes et pantalons de ski','Sous-couches et chaussettes','Gants, bonnets, tours de cou','Casques','Masques et lunettes de soleil','Crème solaire et baume à lèvres','Après-ski'],'Papiers et voiture':['Pièces d\'identité, carte Vitale, mutuelle','Assurance ski','Chaînes ou chaussettes à neige','Trousse à pharmacie (pharmacie à 7 km)']};
 const coches=lire('valise');if(coches['Trousse à pharmacie'])coches['Trousse à pharmacie (pharmacie à 7 km)']=true;const tous=Object.values(LISTES).flat();
@@ -398,7 +454,7 @@ function aller(){
  vue=location.hash.slice(1);if(!$('v-'+vue))vue='semaine';
  document.querySelectorAll('.vue').forEach(v=>v.classList.toggle('active',v.id==='v-'+vue));
  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+vue?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- scrollTo(0,0);if(vue==='neige')neigeVue();if(vue==='surplace')carte();
+ scrollTo(0,0);if(vue==='neige')neigeVue();if(vue==='surplace')carte();if(vue==='logements')carteLog();
 }
 addEventListener('hashchange',aller);coupe();aller();meteo();setInterval(meteo,9e5);
 </script>
